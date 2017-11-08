@@ -1,1 +1,0 @@
-This is kima's manifesto
