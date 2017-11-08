@@ -1,5 +1,7 @@
 Why `kima`?
 
+![](https://github.com/j-faria/kima/raw/master/logo/kima.jpg)
+
 from the MESA website:
 The MESA Manifesto discusses the motivation for the MESA project, outlines a MESA code of conduct, and describes the establishment of a MESA Council. Before using MESA, you should read the manifesto document. Here’s a brief extract of some of the key points
 
