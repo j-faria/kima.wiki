@@ -1,3 +1,5 @@
+[![Build Status](https://travis-ci.org/j-faria/kima.svg?branch=master)](https://travis-ci.org/j-faria/kima)
+
 ![](https://github.com/j-faria/kima/raw/master/logo/kima.jpg)
 
 ## What is `kima`?
