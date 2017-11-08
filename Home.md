@@ -1,1 +1,1 @@
-hello!
+Welcome to the kima wiki!
