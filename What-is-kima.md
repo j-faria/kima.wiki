@@ -2,7 +2,6 @@
 
 ![](https://github.com/j-faria/kima/raw/master/logo/kima.jpg)
 
-## What is `kima`?
 
 Kima is the name of a (really good!) 
 [drink produced in Azores](http://www.edenazores.com/blogs/kima-a-drink-everyone-needs-to-try.html).  
