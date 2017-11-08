@@ -27,10 +27,12 @@ For this latter task we use the methods proposed by
 
 If you make use of this code, please cite the following paper:
 
-@article{kima,
-    author = {{Faria}, J. F. and others,
-     title = {Title},
-      year = {2017},
-   journal = {TBD},
-       url = {TBD}
-}
+
+
+    @article{kima,
+        author = {{Faria}, J. F. and others,
+        title = {Title},
+        year = {2017},
+        journal = {TBD},
+        url = {TBD}
+    }
