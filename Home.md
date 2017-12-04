@@ -1,9 +1,11 @@
-Welcome to the **kima** wiki!
+Welcome to the **kima** wiki!  
+Check out the list of pages on the right for documentation &#9658;
 
-[![Build Status](https://travis-ci.org/j-faria/kima.svg?branch=master)](https://travis-ci.org/j-faria/kima)
-
-
-<img src="https://raw.githubusercontent.com/j-faria/kima/master/logo/logo.jpg" width="250"
+<img src="https://raw.githubusercontent.com/j-faria/kima/master/logo/logo.png" width="250"
      alt="Logo created by Solène Ulmer-Moll">
 
-Check out the list of pages on the right for documentation &#9658;
+
+
+| does it work? | can I use it? | where is the paper? |
+|---------------| ------------- | ------------------- |
+| [![Build Status](https://travis-ci.org/j-faria/kima.svg?branch=master)](https://travis-ci.org/j-faria/kima) | [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/j-faria/kima/blob/master/LICENSE) | soon |
