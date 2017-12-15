@@ -1,6 +1,8 @@
-This file is the most important text file in the kima directory. From it you are able to determine several keys aspects of your MCMC, for a more careful explaination of DNest4 we recommend reading a article by [Brewer & Foreman-Mackey (2016)](https://arxiv.org/abs/1606.03757).
+The _OPTIONS_ file is where we set the sampler options for DNest4.  
+This page contains a description of each option, 
+based on [Brewer & Foreman-Mackey (2016, hereafter BF16)](https://arxiv.org/abs/1606.03757).
 
-If you open the `OPTIONS` file by, for example, typing `gedit OPTIONS` in terminal while you're in the kima directory, you will find several parameters already predefined
+A typical _OPTIONS_ file looks like this
 
 ```
 1	# Number of particles
@@ -13,18 +15,31 @@ If you open the `OPTIONS` file by, for example, typing `gedit OPTIONS` in termin
 10	# Maximum number of saves (0 = infinite)
 ```
 
-The *number of particles* define, as given by the name, the number of particles that will explore the mixture of nested probability distributions. [Brewer & Foreman-Mackey (2016)](https://arxiv.org/abs/1606.03757) recommend that, for most of the problems, five is a reasonable value.
+The *number of particles* defines how many independent MCMC particles will explore the mixture of nested probability distributions.
+This can be a fairly small number in most problems:
+[BF16](https://arxiv.org/abs/1606.03757) recommend 5, but you can usually get by with 1 or 2 particles.
 
-*new level interval* sets the interval on which DNest4 creates a new level. In our given example 5000 will mean that a new level will be created as soon as the 5000 MCMC steps have given 5000 likelihood that are above the current top level. The higher the value given, better is the expected result.
+*new level interval* sets the number of MCMC steps after which DNest4 creates a new level. 
+In the example above, a new level is created when 5000 MCMC steps have given 5000 likelihood values above the current top level. 
+<!-- The higher the value given, better is the expected result. -->
 
-*save interval* sets the interval on which DNest4 saves a model on the output file `sample.txt`. [Brewer & Foreman-Mackey (2016)](https://arxiv.org/abs/1606.03757) says that a good default value to be the same value given to the *new level interval*.
+*save interval* sets the number of steps after which a sample is saved in `sample.txt`.
+A good value is somewhere close to or smaller than the new level interval.
 
-*threadSteps* defines how many steps are required for a thread pool its information about the levels. [Brewer & Foreman-Mackey (2016)](https://arxiv.org/abs/1606.03757) recommend it should be a moderate value, with 100 being the suggested default value.
+*threadSteps* defines how many steps each thread does independently, before communicating with the other threads.
+[BF16](https://arxiv.org/abs/1606.03757) recommend about 100 steps.
 
-*maximum number of levels* as the name says, sets the maximum number of levels DNest4 will create, if set to 0 DNest4 will try to determine the maximum number of levels by itself.
+*maximum number of levels*, as the name suggests, 
+sets the maximum number of levels DNest4 will create.
+If this is set to 0, DNest4 will try to determine the maximum number of levels automatically.
+If this is set to 1, the code will only sample from the joint prior, which can be very useful to diagnose issues with the priors.
 
-*Backtracking scale length* is a scale length used in the mixture weights (see [Brewer et al. (2011)](https://doi.org/10.1007/s11222-010-9198-8) for a more detailed explanation on the weighting schemes). This controls how much the particles will retreat to a lower level when the levels are being built. Accordingly to [Brewer & Foreman-Mackey (2016)](https://arxiv.org/abs/1606.03757) higher values will be safer but increases the time on which new levels are made.
+The *backtracking scale length* is the scale length used in the mixture weights (see [Brewer et al. (2011)](https://doi.org/10.1007/s11222-010-9198-8) for a more detailed explanation on the weighting scheme). This controls how much the particles will fall back to a lower level when the levels are being built.
+Higher values are safer, but increase the time taken to build new levels.
 
-*Strength of effect to force histogram to equal push* controls the strength of enforcing the target weighting (see [Brewer et al. (2011)](https://doi.org/10.1007/s11222-010-9198-8)).
+The next option controls the strength of enforcing the target weighting 
+(see [Brewer et al. (2011)](https://doi.org/10.1007/s11222-010-9198-8)).
 
-*Maximum number of saves* will set the length of a DNest4 run. It will set the number of saved particles in the `sample.txt` file, and if set to 0 it will run until it is manually terminated pressing `crtl + c` in the terminal.
+*maximum number of saves* will set the length of a DNest4 run.
+This is equal to the number of samples saved in the `sample.txt` file.
+If this is set to 0, the code with keep running indefinetely until it is manually terminated (`Crtl + c`).
