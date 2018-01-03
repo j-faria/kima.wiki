@@ -10,8 +10,8 @@ A typical _OPTIONS_ file looks like this
 1000	# save interval
 500	# threadSteps - how many steps each thread should do independently before communication
 0	# maximum number of levels
-45	# Backtracking scale length (lambda in the paper)
-70	# Strength of effect to force histogram to equal push. 0-10 is best. (beta in the paper)
+45	# Backtracking scale length (lambda)
+70	# Strength of effect to force histogram to equal push (beta)
 10	# Maximum number of saves (0 = infinite)
 ```
 
