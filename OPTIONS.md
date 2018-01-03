@@ -42,4 +42,4 @@ Higher values are safer, but increase the time taken to build new levels.
 
 - *maximum number of saves* will set the length of a DNest4 run.
 This is equal to the number of samples saved in the `sample.txt` file.
-If this is set to 0, the code will keep running indefinetely until it is manually terminated (with a `Crtl+c`).
+If this is set to 0, the code will keep running indefinitely until it is manually terminated (with a `Crtl+c`).
