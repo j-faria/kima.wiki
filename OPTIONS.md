@@ -1,6 +1,6 @@
 The _OPTIONS_ file is where we set the sampler options for DNest4.  
 This page contains a description of each option, 
-based on [Brewer & Foreman-Mackey (2016, hereafter BF16)](https://arxiv.org/abs/1606.03757).
+based on [Brewer & Foreman-Mackey (2016, BF16)](https://arxiv.org/abs/1606.03757).
 
 A typical _OPTIONS_ file looks like this
 
