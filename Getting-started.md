@@ -20,7 +20,9 @@ If you want to skip this section and just run the code,
 
 The `/examples` directory contains a few test cases on how to work with **kima**. 
 These can be run from the terminal, simply typing `make` on each directory to compile everything (or `make examples` from the `kima` directory) followed by `./run` to do the sampling.
-We will take a closer look at each one of them in the [next section](https://github.com/j-faria/kima/wiki/4.-Examples) and [later](../5.-Analysis-of-results) see how to analyze the results.
+We will take a closer look at each one of them in the 
+[next section](https://github.com/j-faria/kima/wiki/Examples) 
+and [later](../Analysis-of-results) see how to analyze the results.
 
 
 #### pykima
@@ -28,7 +30,7 @@ We will take a closer look at each one of them in the [next section](https://git
 The `/pykima` directory contains a Python package which can be used 
 to analyse the results obtained with **kima**.
 A more detailed explanation of what this package can do
-will be given in one of the [next sections](https://github.com/j-faria/kima/wiki/5.-Analysis-of-results).
+will be given in one of the [next sections](https://github.com/j-faria/kima/wiki/Analysis-of-results).
  
 #### The source!
 
@@ -99,7 +101,7 @@ the most important of which are:
 #### kima/OPTIONS
 
 This file is quite important, so there's 
-[a page](https://github.com/j-faria/kima/wiki/7.-Changing-OPTIONS) just for it.
+[a page](https://github.com/j-faria/kima/wiki/Changing-OPTIONS) just for it.
 
 
 ***
