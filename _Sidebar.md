@@ -1,4 +1,4 @@
-[Home](https://github.com/j-faria/kima/wiki)
+[Home](https://github.com/j-faria/kima/wiki) / [Repository](https://github.com/j-faria/kima)
 * [What is kima](https://github.com/j-faria/kima/wiki/What-is-kima)
 * [Installation](https://github.com/j-faria/kima/wiki/Installation)
 * [Getting started](https://github.com/j-faria/kima/wiki/Getting-started)
