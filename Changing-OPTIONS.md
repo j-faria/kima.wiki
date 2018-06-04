@@ -38,7 +38,7 @@ If this is set to 1, the code will only sample from the joint prior, which can b
 Higher values are safer, but increase the time taken to build new levels.
 
 - The next option controls the strength of enforcing the target weighting 
-(see [Brewer et al. (2011)](https://doi.org/10.1007/s11222-010-9198-8)).
+(see [Brewer et al. 2011](https://doi.org/10.1007/s11222-010-9198-8)).
 
 - *maximum number of saves* will set the length of a DNest4 run.
 This is equal to the number of samples saved in the `sample.txt` file.
