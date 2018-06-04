@@ -1,6 +1,6 @@
 Let's start by briefly describing the organization of **kima**.  
 If you want to skip this section and just run the code, 
-[scroll down](https://github.com/j-faria/kima/wiki/Getting-started#how-to-run).
+[scroll down](#how-to-run).
 
 #### Submodules 
 
@@ -104,7 +104,8 @@ This file is quite important, so there's
 
 ***
 
-### Running kima
+### <a name="how-to-run"></a> Running kima
+
 
 Ok, we're ready to start sampling!  
 The first step (you probably did this already)
