@@ -1,6 +1,6 @@
 Let's start by briefly describing the organization of **kima**.  
 If you want to skip this section and just run the code, 
-[scroll down](https://github.com/j-faria/kima/wiki/Getting-started#32-how-to-run).
+[scroll down](https://github.com/j-faria/kima/wiki/Getting-started#how-to-run).
 
 #### Submodules 
 
