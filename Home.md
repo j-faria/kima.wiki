@@ -1,5 +1,5 @@
 Welcome to the **kima** wiki!  
-Check out the list of pages on the right for documentation &#9658;
+Check out the table of contents on the right for documentation &#9658;
 
 <img src="https://raw.githubusercontent.com/j-faria/kima/master/logo/logo.png" width="250"
      alt="Logo created by Solène Ulmer-Moll">
