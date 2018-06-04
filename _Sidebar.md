@@ -1,5 +1,5 @@
 * [Home](https://github.com/j-faria/kima/wiki)
-* [What is kima](https://github.com/j-faria/kima/wiki/1.-What-is-kima)
+* [What is kima](https://github.com/j-faria/kima/wiki/What-is-kima)
 * [Installation](https://github.com/j-faria/kima/wiki/2.-Installation)
 * [Getting started](https://github.com/j-faria/kima/wiki/3.-Getting-started)
 * [Examples](https://github.com/j-faria/kima/wiki/4.-Examples)
