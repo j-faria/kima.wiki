@@ -8,7 +8,7 @@ A typical _OPTIONS_ file looks like this
 1	# Number of particles
 5000	# new level interval
 1000	# save interval
-500	# threadSteps - how many steps each thread should do independently before communication
+500	# threadSteps: number of steps each thread does independently before communication
 0	# maximum number of levels
 45	# Backtracking scale length (lambda)
 70	# Strength of effect to force histogram to equal push (beta)
