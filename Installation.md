@@ -29,5 +29,5 @@ Now, the `pykima` package can be installed with
     python setup.py install
 
 If everything went as planned, move on to the 
-[getting started](https://github.com/j-faria/kima/wiki/3.-Getting-started) guide.   
+[getting started](https://github.com/j-faria/kima/wiki/Getting-started) guide.   
 If not, take a look at [troubleshooting](https://github.com/j-faria/kima/wiki/Troubleshooting).
