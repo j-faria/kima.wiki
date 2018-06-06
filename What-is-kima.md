@@ -60,7 +60,7 @@ So, take the following into consideration:
 
 **disadvantages**
 - **kima** cannot currently analyse RVs from multiple instruments (though this feature will be arriving soon)
-- **kima** does not consider photometric (transit) lightcurves
+- **kima** does **not** consider photometric (transit) lightcurves
 - there are probably bugs :bug: lurking around, be careful and [contribute](https://github.com/j-faria/kima/issues) if you catch one!
 
 
