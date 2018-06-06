@@ -9,7 +9,7 @@ This package depends on some (fairly standard) Python packages:
 - numpy
 - scipy
 - matplotlib
-- and [corner](http://corner.readthedocs.io).
+- [corner](http://corner.readthedocs.io).
 
 
 
