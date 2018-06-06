@@ -11,7 +11,8 @@ And now, **kima** is also a package for the analysis of radial velocity (RV) dat
 using the Diffusive Nested Sampling algorithm [(Brewer et al. 2011)](http://rdcu.be/ydnu)
 to sample the posterior distribution for the model parameters.
 Additionally, **kima** can calculate the fully marginalized likelihood (or evidence) 
-of a model with Np Keplerians and also infer the _number_ of Keplerian signals detected in a given dataset.
+of a model with a given number of Keplerians 
+and also _infer_ the number of Keplerian signals detected in a given dataset.
 For this latter task we use the methods proposed by 
 [Brewer (2014)](https://arxiv.org/abs/1411.3921) and 
 [Brewer & Donovan (2015)](https://doi.org/10.1093/mnras/stv199).
