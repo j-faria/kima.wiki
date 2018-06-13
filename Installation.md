@@ -6,10 +6,8 @@ You can check the gcc version by typing `gcc --version`.
 
 To analyse the results, **kima** comes with a helper Python package, `pykima`.  
 This package depends on some (fairly standard) Python packages:
-- numpy
-- scipy
-- matplotlib
-- [corner](http://corner.readthedocs.io).
+- `numpy`, `scipy`, and `matplotlib`
+- [`corner`](http://corner.readthedocs.io)
 
 
 
