@@ -1,5 +1,5 @@
 After installing **kima**, we'll go through one of the examples
-in order to start playing with the package.
+to start playing with the package.
 
 Let's find 51 Peg b!  
 In the `kima/examples/51Peg` folder you will find
