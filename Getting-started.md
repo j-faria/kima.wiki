@@ -1,145 +1,192 @@
-Let's start by briefly describing the organization of **kima**.  
-If you want to skip this section and just run the code, 
-[scroll down](#how-to-run).
+After installing **kima**, we'll go through one of the examples
+in order to start playing with the package.
 
-#### Submodules 
+Let's find 51 Peg b!  
+In the `kima/examples/51Peg` folder you will find
+a dataset of radial-velocity observations and the code
+to analyse it with **kima**.
 
-- `/DNest4`  
-  This folder links back to [DNest4](https://github.com/eggplantbren/DNest4),
-  a C++11 implementation of Diffusive Nested Sampling.  
-  See [Brewer et al. 2011](https://doi.org/10.1007/s11222-010-9198-8) and 
-  [Brewer & Foreman-Mackey 2016](https://arxiv.org/abs/1606.03757) for references.  
-  This is the MCMC algorithm that **kima** uses to sample the posterior distribution for the model parameters.
-
-- `/eigen`  
-  [Eigen](http://eigen.tuxfamily.org/index.php) is a C++ library for linear algebra.  
-  We use it to invert the covariance matrix in models with Gaussian processes
+51 Peg b was the first exoplanet discovered around a solar-type star.
+The original paper, by Mayor & Queloz (1995), 
+used data from the ELODIE spectrograph. 
+Here we will use another dataset, obtained with the 
+Hamilton echelle spectrograph,
+situated in the Lick Observatory, California.
 
 
-#### Examples
+The data is in the `51Peg.rv` file.
+It has 256 observations separated in three columns:
+time (in Modified Julian Days), 
+measured radial velocity (in m/s) and its uncertainty (also in m/s).
+This type of file is the typical input to **kima**.
 
-The `/examples` directory contains a few test cases on how to work with **kima**. 
-These can be run from the terminal, simply typing `make` on each directory to compile everything (or `make examples` from the `kima` directory) followed by `./run` to do the sampling.
-We will take a closer look at each one of them in the 
-[next section](https://github.com/j-faria/kima/wiki/Examples) 
-and [later](../Analysis-of-results) see how to analyze the results.
+```
+# 51Peg.rv
+50002.665695	-52.9	 4.1
+50002.684340	-45.8	 4.8
+50002.800220	-60.8	 4.6
+50002.815961	-53.3	 5.0
+...
+```
 
 
-#### pykima
+Our goal is to fit a Keplerian model 
+to these radial-velocity (RV) observations.  
+To do this with **kima**, we prepare a `kima_setup.cpp` file
+(there's one already in the folder, we'll just go through it).
 
-The `/pykima` directory contains a Python package which can be used 
-to analyse the results obtained with **kima**.
-A more detailed explanation of what this package can do
-will be given in one of the [next sections](https://github.com/j-faria/kima/wiki/Analysis-of-results).
- 
-#### The source!
+This C++ file starts with some general includes
 
-The `/src` folder contains several files,
-the most important of which are:
+```c++
+#include "DNest4.h"
+#include "Data.h"
+#include "RVmodel.h"
+using namespace DNest4;
+```
 
-* _RVmodel.cpp_ contains the implementation of the Keplerian model, and the GP covariance function.  
-   **kima** was created to analyse RV data with a model composed of
-   a sum-of-Keplerians and correlated noise.
-   This source file implements: a solver for Kepler's equation, 
-   the function that builds the covariance matrix using a quasi-periodic kernel,
-   the calculation of the log-likelihood, and a few methods necessary for DNest4.
-   
+Afterwards, we include **kima**'s default priors,
+some of which we will change later on
 
-* _RVConditionalPrior.cpp_ implements the priors and proposals for the orbital parameters.  
-  **kima** can also use another level of hyperparameters 
-  which control the orbital period and the semi-amplitudes,
-  as was done in [Brewer & Donovan (2015)](mnras.oxfordjournals.org/cgi/doi/10.1093/mnras/stv199)
-  and [Faria et al. (2016)](www.aanda.org/10.1051/0004-6361/201527899).
+```c++
+#include "default_priors.h"
+```
 
-* _main.cpp_ sets the most important options for a model.  
-  First off, it includes the default priors: see this page for more information.  
-  A number of boolean variables are then set as options for the model:  
-    ```
-    const bool obs_after_HARPS_fibers = false; 
-    const bool GP = false;
-    const bool hyperpriors = false;
-    const bool trend = false;
-    ```  
-    The first option is specific for HARPS observations, 
-    and should be set to `true` if you have observations after the 
-    [HARPS change of optical fibers](https://www.eso.org/sci/publications/messenger/archive/no.162-dec15/messenger-no162-9-15.pdf). 
-    **kima** will adjust an offset between observations taken before and after this change.  
-    The `GP` option defines if you want to use a Gaussian process model (`= true`) 
-    or a standard sum-of-Keplerians model (`= false`).  
-    The third option allows you to choose if the planet parameters should be defined conditionally on 
-    hyperparameters, as in [Brewer & Donovan (2015)](https://doi.org/10.1093/mnras/stv199) 
-    and [Faria et al. (2016)](https://doi.org/10.1051/0004-6361/201527899).  
-    The last option allows for a linear trend to be included in the model.  
+and we define general settings for the model
 
-    The `RVmodel` constructor 
-    ```
-	RVmodel::RVmodel()
-    :planets(5, 1, true, RVConditionalPrior())
-    ```
-    sets the number of parameters per planet (this is always equal to 5, and should not be changed),
-    the maximum number of planets (in this case set to 1), 
-    and whether of not the number of planets is fixed (in this case yes).
-    With these options, **kima** will sample the posterior distributions for the 5 parameters
-    of a 1-planet model.
+```c++
+const bool obs_after_HARPS_fibers = false;
+const bool GP = false;
+const bool hyperpriors = false;
+const bool trend = false;
+```
 
-    Inside the `RVmodel` constructor, you can define extra priors which are data-dependent.
-    For example, the prior for the systemic velocity is usually defined between 
-    the minimum and maximum observed RV. 
+These settings tell **kima** that
+we don't need to fit an RV offset due to the HARPS fibers 
+(see [here](https://www.eso.org/sci/publications/messenger/archive/no.162-dec15/messenger-no162-9-15.pdf)),
+we will use a Keplerian model without considering correlated noise
+(instead of a Gaussian process model),
+and we will not consider hyperpriors for the orbital parameters
+nor a RV linear trend.
 
-    Calling the `save_setup()` function at the end of the constructor
-    will save a file with information about the current **kima** model, to be read by `pykima`
-    when analysing the results.
+
+Next comes the `RVmodel` constructor,
+where we set a few more options for the model and the priors.
+
+```c++
+RVmodel::RVmodel()
+:planets(5, 1, false, RVConditionalPrior())
+,mu(Data::get_instance().N())
+,C(Data::get_instance().N(), Data::get_instance().N())
+{
+    Cprior = new Uniform(-10, 10);
+    Jprior = new ModifiedLogUniform(1.0, 2000.);
+    Pprior = new LogUniform(0.2, 1E2);
+    Kprior = new ModifiedLogUniform(1.0, 2E3);
+    eprior = new Uniform(0., 1.);
+    wprior = new Uniform(0.0, 2*M_PI);
+    phiprior = new Uniform(0.0, 2*M_PI);
+    save_setup();
+}
+```
+
+The line
+
+```c++
+planets(5, 1, false, RVConditionalPrior())
+```
+
+first tells **kima** how many orbital parameters 
+there are in a Keplerian model (5). 
+These are the orbital period P, semi-amplitude K,
+eccentricity e, and two angles w and phi.  
+*This number should not be changed*.
+
+Next we set the maximum number of planets in the model to 1,
+and tell **kima** not to fix it during the analysis
+(with the third argument `fix=false`).
+That is, the number of planets is a *free* parameter,
+having a uniform prior between 0 and 1, in this case.
+
+We then define priors for all the parameters
+
+```c++
+// systemic velocity; m/s
+Cprior = new Uniform(-10, 10); 
+// additional white noise; m/s
+Jprior = new ModifiedLogUniform(1.0, 2000.);
+// orbital period; days
+Pprior = new LogUniform(0.2, 1E2); // days
+// semi-amplitude; m/s
+Kprior = new ModifiedLogUniform(1.0, 2E3);
+// eccentricity
+eprior = new Uniform(0., 1.);
+// orbital angles, w and phi; radians
+wprior = new Uniform(0.0, 2*M_PI);
+phiprior = new Uniform(0.0, 2*M_PI);
+```
+
+We're almost ready.
+All that's left is to read the data file and run the model,
+which is done inside a `main` function
+
+```c++
+int main(int argc, char** argv)
+{
+    /* set the RV data file */
+    char* datafile = "51Peg.rv";
+
+    // the second argument is the units of the RVs
+    // the third (optional) argument, tells kima 
+    // not to skip any line in the header of the file
+    Data::get_instance().load(datafile, "ms", 0);
     
-    To finish, the `main` function is where the file with the RV data can be set, 
-    using the `datafile` variable. 
-    The `load` function will read this file, assuming the RVs are in km/s 
-    and skipping 0 rows in the header.
-    The second and third arguments to `load` can be changed to `"ms"` 
-    and the number of header rows to skip, respectively.
+    // set the sampler and run it!
+    Sampler<RVmodel> sampler = setup<RVmodel>(argc, argv);
+    sampler.run(10); // print to terminal every 10 saves
+    return 0;
+}
+```
 
 
-#### kima/OPTIONS
+And that's it, we can now compile and run the model
 
-This file is quite important, so there's 
-[a page](https://github.com/j-faria/kima/wiki/Changing-OPTIONS) just for it.
-
-
-***
-
-### <a name="how-to-run"></a> Running kima
-
-
-Ok, we're ready to start sampling!  
-The first step (you probably did this already)
-is to go to the **kima** main directory and compile everything using 
 ```
 make
-```
-
-To run the sampler, type
-```
 ./run
 ```
 
-By default this script starts DNest4 with 4 threads, runs the model,
-and then prints how much time it took.
-When it's finished, a few .txt files should have been created in main directory.
 
-* _levels.txt_ contains information about the levels created during the run. 
-The first column is the enclosed prior mass in units of [nats](http://mathworld.wolfram.com/Nat.html), 
-the second column contains the log likelihood of each level, 
-the third  column gives a tiebreaker value for the levels, 
-the forth columns has the number of accepted proposals of the MCMC,
-and the fifth column contains the total number of proposals in the level.
+**kima** will start (using 4 threads, by default)
+and print some information to the terminal.
+The full example, with the default options,
+**will take around 5 min to finish**.
 
-* _sample.txt_ contains samples from the mixture of constrained distributions. 
-It does not contain posterior samples! To get those, we need to assign weights to the samples
-and this is done in a postprocessing step (see [Brewer, 2015](https://arxiv.org/abs/1411.3921)). 
+In the terminal, **kima** will say that it read the RVs from the file,
+is creating *levels* at given likelihood values and saving particles.
+The default option is to stop after saving 5000 particles.
 
-* _sample_info.txt_ contains extra information about the samples from _sample.txt_. 
-The first column is the level corresponding to that sample, 
-the second column is the value of the log-likelihood for each sample, 
-the third a likelihood tiebreaker, 
-and the fourth column informs you o the thread the particle was in.
 
-And now we're ready to [analyze the results](https://github.com/j-faria/kima/wiki/Analysis-of-results).
+But we don't have to wait for it to finish!
+
+After opening another terminal in the same folder (`kima/examples/51Peg`),
+we can use the `kima-showresults` script 
+included in the *pykima* package to look at the results.
+
+You can run 
+
+```
+kima-showresults -h
+```
+
+to see all the available options.
+
+Running 
+
+```
+kima-showresults rv planets orbital gp extra
+```
+
+will display a number of plots with the output of the run.  
+*Note:* there's no problem if you run `kima-showresults` 
+while **kima** is still running!
+
