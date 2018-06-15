@@ -18,8 +18,9 @@ situated in the Lick Observatory, California
 The data is in the `51Peg.rv` file.
 It has 256 observations separated in three columns:
 time (in Modified Julian Days), 
-measured radial velocity (in m/s) and its uncertainty (also in m/s).
-This type of file is the typical input to **kima**.
+measured radial velocity (in m/s) and its uncertainty (also in m/s).  
+This type of file is the typical input to **kima**
+(see [this page](https://github.com/j-faria/kima/wiki/Input-data) for more help).
 
 ```
 # 51Peg.rv
