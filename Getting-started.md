@@ -195,5 +195,5 @@ that the ratio of probabilities
 p(Np=1) / p(Np=0) is (much) higher than the number of posterior samples we got.
 
 So, **kima** tells us that a planet at a period of 4.22 days
-and an amplitude of 55 m/s is the best model given the RV data.  
+and an amplitude of 55 m/s is the best model given the RV data.
 If it was 1995, we'd be going about changing the history of astronomy!
