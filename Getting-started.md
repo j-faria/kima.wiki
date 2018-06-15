@@ -12,7 +12,7 @@ used data from the ELODIE spectrograph.
 Here we will use another dataset, 
 obtained with the Hamilton echelle spectrograph,
 situated in the Lick Observatory, California
-(see [Butler et al. 2006)](https://ui.adsabs.harvard.edu/?#abs/2006ApJ...646..505B).
+(see [Butler et al. 2006](https://ui.adsabs.harvard.edu/?#abs/2006ApJ...646..505B)).
 
 
 The data is in the `51Peg.rv` file.
