@@ -101,8 +101,7 @@ That is, the number of planets is a *free* parameter,
 having a uniform prior between 0 and 1, in this case.
 
 We then define priors for all the parameters.
-In this example we chose very wide priors for demonstration purposes.
-
+In this example we chose very wide priors for demonstration purposes.  
 If we don't redefine a parameter's prior in the `RVModel()` function,
 it will be assigned a default one.
 Those defaults are in the `default_priors.h` file (inside `kima/src`).
