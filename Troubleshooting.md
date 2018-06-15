@@ -17,5 +17,5 @@
 ### I could do with some help analysing RVs
 
 - **kima** is free software and provided *as is* within the terms of the LICENSE.
-  However, we are available to help if we can!  
+  However, we are available to help if we can!
   Feel free to contact us by email if you have a question about **kima**.
