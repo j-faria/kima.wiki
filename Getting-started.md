@@ -9,9 +9,10 @@ to analyse it with **kima**.
 51 Peg b was the first exoplanet discovered around a solar-type star.
 The original paper, by Mayor & Queloz (1995), 
 used data from the ELODIE spectrograph. 
-Here we will use another dataset, obtained with the 
-Hamilton echelle spectrograph,
-situated in the Lick Observatory, California.
+Here we will use another dataset, 
+obtained with the Hamilton echelle spectrograph,
+situated in the Lick Observatory, California
+(see [Butler et al. 2006)](https://ui.adsabs.harvard.edu/?#abs/2006ApJ...646..505B).
 
 
 The data is in the `51Peg.rv` file.
@@ -65,65 +66,47 @@ we don't need to fit an RV offset due to the HARPS fibers
 (see [here](https://www.eso.org/sci/publications/messenger/archive/no.162-dec15/messenger-no162-9-15.pdf)),
 we will use a Keplerian model without considering correlated noise
 (instead of a Gaussian process model),
-and we will not consider hyperpriors for the orbital parameters
+and we will not consider hyper-priors for the orbital parameters
 nor a RV linear trend.
 
 
 Next comes the `RVmodel` constructor,
-where we set a few more options for the model and the priors.
+where we set a few more options for the model, and the priors.
 
 ```c++
-RVmodel::RVmodel()
-:planets(5, 1, false, RVConditionalPrior())
-,mu(Data::get_instance().N())
-,C(Data::get_instance().N(), Data::get_instance().N())
+RVmodel::RVmodel():fix(false),npmax(1)
 {
-    Cprior = new Uniform(-10, 10);
-    Jprior = new ModifiedLogUniform(1.0, 2000.);
-    Pprior = new LogUniform(0.2, 1E2);
-    Kprior = new ModifiedLogUniform(1.0, 2E3);
+    // systemic velocity; m/s
+    Cprior = new Uniform(-10, 10); 
+    // additional white noise; m/s
+    Jprior = new ModifiedLogUniform(1, 1000);
+    // orbital period; days
+    Pprior = new LogUniform(0.2, 2000); // days
+    // semi-amplitude; m/s
+    Kprior = new ModifiedLogUniform(1, 1000);
+    // eccentricity
     eprior = new Uniform(0., 1.);
+    // orbital angles, w and phi; radians
     wprior = new Uniform(0.0, 2*M_PI);
     phiprior = new Uniform(0.0, 2*M_PI);
+
     save_setup();
 }
 ```
 
-The line
-
-```c++
-planets(5, 1, false, RVConditionalPrior())
-```
-
-first tells **kima** how many orbital parameters 
-there are in a Keplerian model (5). 
-These are the orbital period P, semi-amplitude K,
-eccentricity e, and two angles w and phi.  
-*This number should not be changed*.
-
-Next we set the maximum number of planets in the model to 1,
-and tell **kima** not to fix it during the analysis
-(with the third argument `fix=false`).
+The first line sets the maximum number of planets in the model to 1,
+and tells **kima** not to fix it during the analysis
+(by setting `fix` to `false`).
 That is, the number of planets is a *free* parameter,
 having a uniform prior between 0 and 1, in this case.
 
-We then define priors for all the parameters
+We then define priors for all the parameters.
+In this example we chose very wide priors for demonstration purposes.
 
-```c++
-// systemic velocity; m/s
-Cprior = new Uniform(-10, 10); 
-// additional white noise; m/s
-Jprior = new ModifiedLogUniform(1.0, 2000.);
-// orbital period; days
-Pprior = new LogUniform(0.2, 1E2); // days
-// semi-amplitude; m/s
-Kprior = new ModifiedLogUniform(1.0, 2E3);
-// eccentricity
-eprior = new Uniform(0., 1.);
-// orbital angles, w and phi; radians
-wprior = new Uniform(0.0, 2*M_PI);
-phiprior = new Uniform(0.0, 2*M_PI);
-```
+If we don't redefine a parameter's prior in the `RVModel()` function,
+it will be assigned a default one.
+Those defaults are in the `default_priors.h` file (inside `kima/src`).
+
 
 We're almost ready.
 All that's left is to read the data file and run the model,
@@ -132,7 +115,7 @@ which is done inside a `main` function
 ```c++
 int main(int argc, char** argv)
 {
-    /* set the RV data file */
+    // set the RV data file
     char* datafile = "51Peg.rv";
 
     // the second argument is the units of the RVs
@@ -142,7 +125,7 @@ int main(int argc, char** argv)
     
     // set the sampler and run it!
     Sampler<RVmodel> sampler = setup<RVmodel>(argc, argv);
-    sampler.run(10); // print to terminal every 10 saves
+    sampler.run(50); // print to terminal every 50 saves
     return 0;
 }
 ```
@@ -168,7 +151,7 @@ The default option is to stop after saving 5000 particles.
 
 But we don't have to wait for it to finish!
 
-After opening another terminal in the same folder (`kima/examples/51Peg`),
+If we open another terminal in the same folder (`kima/examples/51Peg`),
 we can use the `kima-showresults` script 
 included in the *pykima* package to look at the results.
 
@@ -180,13 +163,37 @@ kima-showresults -h
 
 to see all the available options.
 
-Running 
+Calling the script with all the options
 
 ```
 kima-showresults rv planets orbital gp extra
 ```
 
-will display a number of plots with the output of the run.  
+will display a number of plots with results from the run.  
 *Note:* there's no problem if you run `kima-showresults` 
 while **kima** is still running!
 
+
+There will be 6 figures:
+
+- the posterior distribution for the extra white noise,  
+  which should peak around 3 m/s
+- the posterior distribution for the systemic velocity,  
+  which should peak around -1.8 m/s
+- a plot of posterior samples on top of the RV data,  
+  you will need to zoom in to see the Keplerian orbit
+- the posteriors for semi-amplitude, eccentricity, and orbital period
+- the posterior for the orbital period,  
+  which should show a very strong peak around 4.22 days
+- and the posterior for the number of planets
+
+
+This last plot will likely show only samples with Np=1,
+even though the number of planets is a free parameter.
+In this case, the evidence for one planet is so high 
+that the ratio of probabilities p(Np=1) / p(Np=0) is (much) higher
+than the number of posterior samples we got.
+
+So, **kima** tells us that a planet at a period of 4.22 days
+and an amplitude of 55 m/s is the best model given the RV data.  
+If it was 1995, we'd be going about changing the history of astronomy!
