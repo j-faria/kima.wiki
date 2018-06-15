@@ -4,9 +4,9 @@ you're more than welcome to contribute to the development.
 #### **Did you find a bug?**
 
 * Please open a GitHub [issue](https://github.com/j-faria/kima/issues) 
-  to tell us about it. 
+  to tell us about it.  
   Would be even more awesome if you could provide a possible solution!  
-  &nbsp; maybe check beforehand if the bug was not already reported
+  &nbsp;&nbsp;&nbsp; maybe check beforehand if the bug was not already reported
   (and solved), by searching the closed issues.
 
 * If possible, use the bug report template to create the issue.
