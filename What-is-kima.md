@@ -18,6 +18,9 @@ For this latter task we use the methods proposed by
 [Brewer & Donovan (2015)](https://doi.org/10.1093/mnras/stv199).
 
 
+Cool, I want to [try it](https://github.com/j-faria/kima/wiki/Installation)!
+
+
 ### Credit 
 
 
