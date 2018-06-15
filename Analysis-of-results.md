@@ -1,6 +1,6 @@
 This page assumes that you are using the `pykima` package. 
 
-After (and also during) a successful run, we can analyse the results produced by the sampler.
+After (and also during) a successful run, we can analyse the results produced by the sampler.  
 For this, we use the `kima-showresults` script.
 This script should have been put in your PATH when you installed `pykima`.
 
