@@ -14,7 +14,7 @@
   if you think there is a problem or if something doesn't work as expected.
 
 
-### I could do with some help
+### I could do with some help analysing RVs
 
 - **kima** is free software and provided *as is* within the terms of the LICENSE.
   However, we are available to help if we can!  
