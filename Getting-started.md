@@ -190,8 +190,8 @@ There will be 6 figures:
 This last plot will likely show only samples with Np=1,
 even though the number of planets is a free parameter.
 In this case, the evidence for one planet is so high 
-that the ratio of probabilities p(Np=1) / p(Np=0) is (much) higher
-than the number of posterior samples we got.
+that the ratio of probabilities  
+p(Np=1) / p(Np=0) is (much) higher than the number of posterior samples we got.
 
 So, **kima** tells us that a planet at a period of 4.22 days
 and an amplitude of 55 m/s is the best model given the RV data.  
