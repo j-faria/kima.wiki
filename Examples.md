@@ -1,5 +1,13 @@
 **kima** comes with a few examples ready to run, showing some of the common use cases.
 
+### 51 Peg
+
+Here we analyse RV data from the first exoplanet host.  
+The 
+[getting started guide](https://github.com/j-faria/kima/wiki/Getting-started)
+goes into more detail on this example.
+
+
 ### BL2009
 
 In the `/BL2009` example we analyse the simulated datasets created by 
