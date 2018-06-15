@@ -15,13 +15,14 @@ you're more than welcome to contribute to the development.
 #### Did you write a patch that fixes a bug?
 
 * Open a new GitHub pull request.
-* Ensure the pull request clearly describes the problem and solution. Include the relevant issue number if applicable.
+* Ensure the pull request clearly describes the problem and solution.  
+  Include the relevant issue number if applicable.
 
 
 #### Is there a feature you'd like to see in kima?
 
 * If you tell us about it in the issues, we'll do our best to implement it
-* if possible, use the feature request template to create the issue
+* If possible, use the feature request template to create the issue
 * Feel free to fork the repository and implement it yourself,
   and open a new GitHub pull request.  
   
