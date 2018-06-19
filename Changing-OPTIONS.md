@@ -17,7 +17,7 @@ A typical _OPTIONS_ file looks like this
 
 - The *number of particles* defines how many independent MCMC particles will explore the mixture of nested probability distributions.
 This can be a fairly small number in most problems:
-[BF16](https://arxiv.org/abs/1606.03757) recommend 5, but you can usually get by with 1 or 2 particles.
+[BF16](https://arxiv.org/abs/1606.03757) recommend 5, but you can usually get by with 1 or 2 particles, especially if your run is going to use multiple threads.
 
 - *new level interval* sets the number of MCMC steps after which DNest4 creates a new level. 
 In the example above, a new level is created when 5000 MCMC steps have given 5000 likelihood values above the current top level. 
@@ -38,7 +38,7 @@ If this is set to 1, the code will only sample from the joint prior, which can b
 Higher values are safer, but increase the time taken to build new levels.
 
 - The next option controls the strength of enforcing the target weighting 
-(see [Brewer et al. 2011](https://doi.org/10.1007/s11222-010-9198-8)).
+(see [Brewer et al. 2011](https://doi.org/10.1007/s11222-010-9198-8)). 100 is usually recommended, and there's little reason to ever use a different value.
 
 - *maximum number of saves* will set the length of a DNest4 run.
 This is equal to the number of samples saved in the `sample.txt` file.
