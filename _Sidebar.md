@@ -7,6 +7,7 @@
 * [Changing the priors](https://github.com/j-faria/kima/wiki/Changing-the-priors)
 * [Changing OPTIONS](https://github.com/j-faria/kima/wiki/Changing-OPTIONS)
 * [Input data](https://github.com/j-faria/kima/wiki/Input-data)
+* [Output files](https://github.com/j-faria/kima/wiki/Output-files)
 * [Roadmap](https://github.com/j-faria/kima/wiki/Roadmap)
 * [Contribute](https://github.com/j-faria/kima/wiki/Contribute)
 * [Troubleshooting](https://github.com/j-faria/kima/wiki/Troubleshooting)
