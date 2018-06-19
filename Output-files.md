@@ -15,7 +15,7 @@ creates another two
 **important note**  
 The complete output of a run is contained in the 
 *levels.txt*, *sample.txt*, and *sample_info.txt* files.
-If you erase or change one of these files,
+If you delete or change one of these files,
 it is impossible to recover the results.
 
 
