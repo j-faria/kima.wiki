@@ -26,14 +26,21 @@ Cool, I want to [try it](https://github.com/j-faria/kima/wiki/Installation)!
 
 If you make use of this code, please cite the following paper:
 
-    @article{kima,
-        author = {Faria, J. F. and Santos, N. C. and Figueira, P. and Brewer, B.,
-        title = {kima},
-        year = {201_},
-        journal = {TBD},
-        url = {TBD}
-    }
+Faria et al., (2018). kima: Exoplanet detection in radial velocities.
+Journal of Open Source Software, 3(26), 487  
+https://doi.org/10.21105/joss.00487
 
+    @article{kima,
+       author = {Faria, J. P. and Santos, N. C. and Figueira, P. and Brewer, B. J.},
+       title = {{kima}: Exoplanet detection in radial velocities},
+       journal = {Journal of Open Source Software},
+       year = 2018,
+       volume = 3,
+       number = 26,
+       pages = 487,
+       doi = {10.21105/joss.00487},
+       url = {https://doi.org/10.21105/joss.00487}
+    }
 
 ### Doesn't [insert code] do this already?
 
