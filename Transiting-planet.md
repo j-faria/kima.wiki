@@ -17,4 +17,11 @@ We can use this information to set tighter priors for one specific planet.
 
 - currently, only *one* known transiting planet can be considered  
   (this limitation is fairly easy to address if needed)
-- this feature is available only in the `bgplanet` branch, it is not backward-compatible, and will not be added to the master branch for now
+- this feature is available only in the `bgplanet` branch, 
+  it is not backward-compatible, and will not be added to the master branch for now
+- setting the number of planets free will now mean something different!
+
+
+***
+
+### Tutorial: analysis of HARPS observations of GJ1132
