@@ -24,4 +24,11 @@ We can use this information to set tighter priors for one specific planet.
 
 ***
 
-### Tutorial: analysis of HARPS observations of GJ1132
+### Analysis of HARPS observations of GJ1132
+
+
+GJ1132 is a nearby red dwarf known to host a transiting Earth-size planet 
+([Berta-Thompson et al. 2015](https://www.nature.com/articles/nature15762)).
+An intense follow-up campaign with HARPS recently revealed the presence
+of at least one more planet in the system, a super-Earth with period P~8 days
+([Bonfils et al. 2018](https://arxiv.org/abs/1806.03870))
