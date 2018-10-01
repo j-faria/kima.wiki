@@ -10,4 +10,9 @@ and (iii) detect additional planets in the system.
 By default, the Keplerian model we use 
 assumes the same priors for the orbital parameters of all the planets in the system.
 But when doing RV follow-up, there is extra information about one of the planets:
-its orbital period, 
+its orbital period, and some phase in the orbit, usually the time of mid-transit.
+We can use this information to set tighter priors for one specific planet.
+
+**Notes**  
+
+
