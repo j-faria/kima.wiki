@@ -15,4 +15,6 @@ We can use this information to set tighter priors for one specific planet.
 
 **Notes**  
 
-
+- currently, only *one* known transiting planet can be considered  
+  (this limitation is fairly easy to address if needed)
+- this feature is available only in the `bgplanet` branch, it is not backward-compatible, and will not be added to the master branch for now
