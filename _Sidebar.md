@@ -16,4 +16,4 @@
 
 **Additional material**
 
-* [Transiting planet](https://github.com/j-faria/kima/wiki/BG-planet)
+* [Transiting planet](https://github.com/j-faria/kima/wiki/Transiting-planet)
