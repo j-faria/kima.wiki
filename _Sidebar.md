@@ -11,3 +11,9 @@
 * [Roadmap](https://github.com/j-faria/kima/wiki/Roadmap)
 * [Contribute](https://github.com/j-faria/kima/wiki/Contribute)
 * [Troubleshooting](https://github.com/j-faria/kima/wiki/Troubleshooting)
+
+***
+
+**Additional material**
+
+* [Transiting planet](https://github.com/j-faria/kima/wiki/BG-planet)
