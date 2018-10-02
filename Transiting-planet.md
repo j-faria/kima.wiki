@@ -105,22 +105,25 @@ the photometric fit (see Table 1 of [Berta-Thompson et al. 2015](https://www.nat
 
 
 
-Everything else in `kima_setup.cpp` is quite standard.
-As options to the model, we will consider that the number of planets 
-is free, with a uniform prior between 0 and 4.
-Otherwise, we only change the prior for the systemic velocity,
-to take into account the peak to peak of the observed RVs.
+The rest of the code in `kima_setup.cpp` is quite standard.
+Noteworthy are the options to the model, 
+where we will consider that the number of planets is free, 
+with a uniform prior between 0 and 4
 
 ```c++
 RVmodel::RVmodel():fix(false),npmax(4)
-{
-    auto data = Data::get_instance();
-    double ymin = data.get_y_min();
-    double ymax = data.get_y_max();
-
-    // set the prior for the systemic velocity
-    Cprior = new Uniform(ymin, ymax);
-
-    save_setup();
-}
 ```
+
+the priors for the GP hyperparameters,
+
+
+```c++
+/* GP parameters */
+Uniform *log_eta1_prior = new Uniform(-5, 5);
+Uniform *log_eta2_prior = new Uniform(0, 8);
+Uniform *eta3_prior = new Uniform(100., 140.);
+Uniform *log_eta4_prior = new Uniform(-2, 2);
+```
+
+
+TO DO: finish tutorial!
