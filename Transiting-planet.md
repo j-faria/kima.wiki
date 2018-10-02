@@ -79,13 +79,13 @@ Most of it is default code from **kima**,
 with a few extra stuff to enable the `bgplanet` mode.
 These are, basically, a boolean flag
 
-```
+```c++
 const bool bgplanet = true;
 ```
 
 and the definition of the priors
 
-```
+```c++
 Gaussian *bgplanet_Pprior = new Gaussian(1.628930, 3.1e-5);
 Uniform *bgplanet_Kprior = new Uniform(1.0, 20.0);
 Uniform *bgplanet_eprior = new Uniform(0., 1.);
@@ -111,7 +111,7 @@ is free, with a uniform prior between 0 and 4.
 Otherwise, we only change the prior for the systemic velocity,
 to take into account the peak to peak of the observed RVs.
 
-```
+```c++
 RVmodel::RVmodel():fix(false),npmax(4)
 {
     auto data = Data::get_instance();
