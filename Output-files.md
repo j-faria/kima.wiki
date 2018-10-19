@@ -6,8 +6,9 @@ During a run, three files are continuously updated
 - _sample_info.txt_
 
 and the analysis of the results with the *pykima* package
-creates another two
+creates another three
 - _posterior_sample.txt_
+- _posterior_sample_info.txt_
 - _weights.txt_
 
 
@@ -93,5 +94,9 @@ about the posterior distribution.
   Histograms of the columns on this file 
   will represent the marginal posteriors for each parameter.
 
+- *posterior_sample_info.txt*
+  this file is similar in structure to the *sample_info.txt*,
+  but it contains information on the posterior samples.
+  
 - *weights.txt*  
   the posterior weight of each sample in *sample.txt*.
