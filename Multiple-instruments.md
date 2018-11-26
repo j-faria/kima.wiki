@@ -7,32 +7,31 @@ and a working version (albeit still alpha) is now ready.
 
 **Notes**  
 
-- This feature should still be considered experimental
-  and is only expected to be stable once **kima** v2.0 is released.
+- This feature should still be considered experimental and is only expected  
+  to be stable once **kima** v2.0 is released.
 
-- Considering RVs from multiple instruments means 
-  adding new offset parameters to the model. 
-  As of now, all these parameters share the same prior.
+- Considering RVs from multiple instruments means adding new offset parameters  
+  to the model. As of now, all these parameters share the same prior.
 
-- The same applies to the additional white noise
-  (sometimes called *jitter* ).
-  One jitter parameter is added per instrument,
-  all sharing the same prior.
+- The same applies to the additional white noise (sometimes called *jitter* ).  
+  One jitter parameter is added per instrument, all sharing the same prior.
 
 
+### Detecting the planet around HD106252
 
-### Detecting the planet aroung HD106252
-
-First announced by [Fischer et al. 2002](https://ui.adsabs.harvard.edu/#abs/2002PASP..114..529F),
+First announced by 
+[Fischer et al. 2002](https://ui.adsabs.harvard.edu/#abs/2002PASP..114..529F),
 the giant planet orbiting HD106252
 has been detected with a number of different instruments
 ([Perrier et al. 2003](https://www.aanda.org/articles/aa/abs/2003/42/aa2924/aa2924.html),
  [Butler et al. 2006](http://iopscience.iop.org/article/10.1086/504701),
  [Wittenmyer et al.2009](http://iopscience.iop.org/article/10.1088/0067-0049/182/1/97)).
-In this small tutorial, we will analyse the combined data.
+In this small tutorial, we will analyse the combined RV data.
 
 
-First, checkout the `multi_instrument` branch (after changing to the kima directory)
+#### setting things up
+
+First, checkout the `multi_instrument` branch (from the kima directory)
 
 ```
 [cd kima]
@@ -42,29 +41,86 @@ git checkout multi_instrument
 
 after which `git` should tell you it switched to a new branch.  
 
-To make sure everything is compiled correctly, 
-clean up everything before recompiling
+To make sure everything is compiled correctly, clean up before recompiling
 
 ```sh
 make clean
 make # -j 2 for speed
 ```
 
-This should compile the `multi_instrument` example,
-which we will go through below.
-Please see the [Troubleshooting](https://github.com/j-faria/kima/wiki/Troubleshooting) page
+This should compile the `multi_instrument` example, which we will go through below.
+Please see the 
+[Troubleshooting](https://github.com/j-faria/kima/wiki/Troubleshooting) page
 or open an [issue](https://github.com/j-faria/kima/issues) 
 if something does not go as expected. 
 
-Go to the *examples/multi_instrument* directory.
+#### the multi_instrument example
 
-You will find four files containing the data of HD106252,
+Head over to the *examples/multi_instrument* directory.
+
+There you will find four files containing the RV data of HD106252,
 each of them from a different instrument:
 `HD106252_ELODIE.txt`, `HD106252_HET.txt`, `HD106252_HJS.txt`, and `HD106252_Lick.txt`.
 You will note that each file has a different number of observations,
 but the header occupies the same two lines in each.
-It is important to guarantee that the structure and header
-of the data files is the same when reading the data into **kima**.
+When reading the data into **kima**, it is important to guarantee 
+that the structure, header, **and units** of the data files are the same.
 
 For each file, the first column is time in (Julian) days, 
 second column is RV in m/s, and third column is RV uncertainty also in m/s.
+
+In that directory there is another file called `HD106252_joined.txt`,
+which contains the same RV data of the four instruments, but joined together.
+The structure of the three first columns is identical, but the fourth column
+contains an instrument (**integer**) identifier.
+
+**kima** is able to read these two types of input:
+one file per instrument, or one single file with an identifier (**integer!**) column.
+
+
+The `kima_setup.cpp` file contains mostly the usual code to define a model.
+One difference is the new option
+
+```cpp
+const bool multi_instrument = true; 
+```
+
+which tells **kima** that the RVs come from different instruments.
+
+As mentioned above, this means defining new offset parameters.
+The (shared) prior for these parameters is defined in the `RVmodel` constructor
+
+```cpp
+double RVspan = data.get_RV_span();
+offsets_prior = new Uniform(-RVspan, RVspan);
+```
+
+and is uniform around zero and over the span of the observed RVs.
+This is usually a good option which guarantees that the prior contains 
+the full range of possible values for the offsets, whether they are positive or negative.
+
+The next new thing is when reading the data.
+To read the four individual files we can do
+
+```cpp
+// set the RV data files from multiple instruments
+std::vector<char*> datafiles = {"HD106252_ELODIE.txt",
+                                 "HD106252_HET.txt",
+                                 "HD106252_HJS.txt",
+                                 "HD106252_Lick.txt"
+                               };
+
+Data::get_instance().load_multi(datafiles, "ms", 2);
+```
+
+In case we want to read the file with the joined RVs, we could use instead
+
+```cpp
+char* datafile = "HD106252_joined.txt";
+Data::get_instance().load_multi(datafile, "ms", 1);
+```
+
+[**note:** the `load_multi` function is overloaded to deal with the two types of input,
+either `vector<char*>` or `char*`. The other two arguments are the same.]
+
+[**note:** the data should be read in only one of these ways, not both!]
