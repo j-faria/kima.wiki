@@ -103,7 +103,6 @@ The next new thing is when reading the data.
 To read the four individual files we can do
 
 ```cpp
-// set the RV data files from multiple instruments
 std::vector<char*> datafiles = {"HD106252_ELODIE.txt",
                                  "HD106252_HET.txt",
                                  "HD106252_HJS.txt",
@@ -121,6 +120,6 @@ Data::get_instance().load_multi(datafile, "ms", 1);
 ```
 
 [**note:** the `load_multi` function is overloaded to deal with the two types of input,
-either `vector<char*>` or `char*`. The other two arguments are the same.]
+either `char*` or `vector<char*>`. The other two arguments are the same.]
 
 [**note:** the data should be read in only one of these ways, not both!]
