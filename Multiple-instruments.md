@@ -133,11 +133,14 @@ make
 ```
 
 With the default options, the sampler will finish in about 5 minutes, give or take. 
+Remember that you can check the progress and look at the results 
+*while* the code is running, by opening a new terminal window.
+Do give it some time at the start, as this example takes a bit to "converge".
 
 
 #### results
 
-Let's use `pykima` to see the results. The command
+Let's use `pykima` to look at the results. The command
 
 ```
 kima-showresults all
