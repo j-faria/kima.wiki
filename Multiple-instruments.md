@@ -123,3 +123,24 @@ Data::get_instance().load_multi(datafile, "ms", 1);
 either `char*` or `vector<char*>`. The other two arguments are the same.]
 
 [**note:** the data should be read in only one of these ways, not both!]
+
+
+Now that we're all set, let's compile and run the model
+
+```sh
+make
+./run
+```
+
+With the default options, the sampler will finish in about 5 minutes, give or take. 
+
+
+#### results
+
+Let's use `pykima` to see the results. The command
+
+```
+kima-showresults all
+```
+
+will create a number of different plots.
