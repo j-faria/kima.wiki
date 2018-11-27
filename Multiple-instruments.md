@@ -149,13 +149,47 @@ kima-showresults all
 will create a number of different plots.
 Some interesting ones are reproduced here:
 
+- the posterior for the orbital period,
+  showing a very clear peak close to 1535 days.
 <center>
 <img src=https://raw.githubusercontent.com/wiki/j-faria/kima/img/multi_instrument_figure_2.png width="500">
+</center>
+
+- the posteriors for the systemic velocity and the (3) between-instrument offsets
+<center>
 <img src=https://raw.githubusercontent.com/wiki/j-faria/kima/img/multi_instrument_figure_5.png width="500">
 <img src=https://raw.githubusercontent.com/wiki/j-faria/kima/img/multi_instrument_figure_6.png width="500">
+</center>
+
+- the posterior for the *jitter* parameters
+
+<center>
 <img src=https://raw.githubusercontent.com/wiki/j-faria/kima/img/multi_instrument_figure_7.png width="500">
 </center>
 
-and finally
+- and finally the RV curves together with the data from each instrument
 
 <img src=https://raw.githubusercontent.com/wiki/j-faria/kima/img/multi_instrument_figure_1.png width="500">
+
+Zooming in on this last plot, we see how each dataset is modelled with the same
+Keplerian function plus an individual offset
+
+<img src=https://raw.githubusercontent.com/wiki/j-faria/kima/img/multi_instrument_figure_1.1.png width="500">
+
+To clarify, in the *multi_instrument* mode, with Ni instruments, there are
+
+- Ni-1 &nbsp; offset parameters
+- Ni &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; jitter parameters
+- 1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; systemic velocity
+
+The correspondence between these parameters 
+can be worked out by looking at the order of the files in the `datafiles` vector.  
+The systemic velocity is associated with the **last instrument**
+(Lick in the above example, shown in red in the plot).
+The RV offsets are then **defined relative to the systemic velocity**.
+So, *offset1* is between Lick and ELODIE data (blue),
+*offset2* is between Lick and HET data (orange), 
+and *offset3* is between LICK and HJS data (green).
+
+The jitter parameters are simply in the same order as the `datafiles` vector:
+ELODIE, HET, HJS, and Lick.
