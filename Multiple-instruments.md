@@ -54,7 +54,7 @@ Please see the
 or open an [issue](https://github.com/j-faria/kima/issues) 
 if something does not go as expected. 
 
-#### the multi_instrument example
+#### the *multi_instrument* example
 
 Head over to the *examples/multi_instrument* directory.
 
@@ -64,7 +64,7 @@ each of them from a different instrument:
 You will note that each file has a different number of observations,
 but the header occupies the same two lines in each.
 When reading the data into **kima**, it is important to guarantee 
-that the structure, header, **and units** of the data files are the same.
+that the structure, header, **and units** of all the data files are the same.
 
 For each file, the first column is time in (Julian) days, 
 second column is RV in m/s, and third column is RV uncertainty also in m/s.
@@ -78,7 +78,7 @@ contains an instrument (**integer**) identifier.
 one file per instrument, or one single file with an identifier (**integer!**) column.
 
 
-The `kima_setup.cpp` file contains mostly the usual code to define a model.
+The `kima_setup.cpp` file contains mostly the usual code to define a model.  
 One difference is the new option
 
 ```cpp
@@ -98,6 +98,7 @@ offsets_prior = new Uniform(-RVspan, RVspan);
 and is uniform around zero and over the span of the observed RVs.
 This is usually a good option which guarantees that the prior contains 
 the full range of possible values for the offsets, whether they are positive or negative.
+But bear in mind that you might have to adjust this prior for your data.
 
 The next new thing is when reading the data.
 To read the four individual files we can do
@@ -119,16 +120,15 @@ char* datafile = "HD106252_joined.txt";
 Data::get_instance().load_multi(datafile, "ms", 1);
 ```
 
-[**note:** the `load_multi` function is overloaded to deal with the two types of input,
-either `char*` or `vector<char*>`. The other two arguments are the same.]
-
+[**note:** the `load_multi` function is overloaded to deal with 
+ `char*` and `vector<char*>`. The other two arguments are the same.]  
 [**note:** the data should be read in only one of these ways, not both!]
 
 
 Now that we're all set, let's compile and run the model
 
 ```sh
-make
+make # may be compiled already
 ./run
 ```
 
@@ -147,3 +147,14 @@ kima-showresults all
 ```
 
 will create a number of different plots.
+Some interesting ones are reproduced here:
+
+<img src=https://raw.githubusercontent.com/wiki/j-faria/kima/img/multi_instrument_figure_2.png width="500">
+<img src=https://raw.githubusercontent.com/wiki/j-faria/kima/img/multi_instrument_figure_5.png width="500">
+<img src=https://raw.githubusercontent.com/wiki/j-faria/kima/img/multi_instrument_figure_6.png width="500">
+<img src=https://raw.githubusercontent.com/wiki/j-faria/kima/img/multi_instrument_figure_7.png width="500">
+
+
+and finally
+
+<img src=https://raw.githubusercontent.com/wiki/j-faria/kima/img/multi_instrument_figure_1.png width="500">
