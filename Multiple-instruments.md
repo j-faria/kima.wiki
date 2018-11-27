@@ -149,11 +149,12 @@ kima-showresults all
 will create a number of different plots.
 Some interesting ones are reproduced here:
 
+<center>
 <img src=https://raw.githubusercontent.com/wiki/j-faria/kima/img/multi_instrument_figure_2.png width="500">
 <img src=https://raw.githubusercontent.com/wiki/j-faria/kima/img/multi_instrument_figure_5.png width="500">
 <img src=https://raw.githubusercontent.com/wiki/j-faria/kima/img/multi_instrument_figure_6.png width="500">
 <img src=https://raw.githubusercontent.com/wiki/j-faria/kima/img/multi_instrument_figure_7.png width="500">
-
+</center>
 
 and finally
 
