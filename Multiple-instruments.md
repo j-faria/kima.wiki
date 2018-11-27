@@ -191,5 +191,5 @@ So, *offset1* is between Lick and ELODIE data (blue),
 *offset2* is between Lick and HET data (orange), 
 and *offset3* is between LICK and HJS data (green).
 
-The jitter parameters are simply in the same order as the `datafiles` vector:
-ELODIE, HET, HJS, and Lick.
+The jitter parameters are simply in the same order as the 
+instruments in the `datafiles` vector: ELODIE, HET, HJS, and Lick.
