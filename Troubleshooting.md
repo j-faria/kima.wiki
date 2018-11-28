@@ -19,3 +19,18 @@
 - **kima** is free software and provided *as is* within the terms of the LICENSE.
   However, we are available to help if we can!
   Feel free to contact us by email if you have a question about **kima**.
+
+
+
+
+***
+
+### Other issues
+
+- Segmentation fault (core dumped) right at the start  
+  If you run into a segmentation fault before **kima** even prints anything to the terminal,
+  it might be due to the header of the data files. 
+  When reading the data, make sure the `skip` (the third) parameter 
+  to the `load` or `load_multi` functions is set correctly. 
+  That is, make sure it matches the number of lines in the header of the file(s).
+  If using `load_multi`, also make sure the headers occupy the same number of lines in all files.
