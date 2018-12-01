@@ -18,4 +18,4 @@
 
 * [Transiting planet](https://github.com/j-faria/kima/wiki/Transiting-planet)
 * [Multiple instruments](https://github.com/j-faria/kima/wiki/Multiple-instruments)
-* [Gaussian process regression network](https://github.com/j-faria/kima/wiki/Regression-network)
+* [Regression network](https://github.com/j-faria/kima/wiki/Regression-network)
