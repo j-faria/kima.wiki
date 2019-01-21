@@ -8,7 +8,7 @@ And now, **kima** is also a package for the analysis of radial velocity (RV) dat
 
 
 **kima** fits Keplerian curves to a set of RV measurements,
-using the Diffusive Nested Sampling algorithm [(Brewer et al. 2011)](http://rdcu.be/ydnu)
+using the Diffusive Nested Sampling algorithm ([Brewer et al. 2011](http://rdcu.be/ydnu))
 to sample the posterior distribution for the model parameters.
 Additionally, **kima** can calculate the fully marginalized likelihood (or evidence) 
 of a model with a given number of Keplerians 
