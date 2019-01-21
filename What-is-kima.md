@@ -26,7 +26,8 @@ Cool, I want to [try it](https://github.com/j-faria/kima/wiki/Installation)!
 
 If you make use of this code, please cite the following paper:
 
-Faria et al., (2018). kima: Exoplanet detection in radial velocities.
+Faria et al., (2018).  
+kima: Exoplanet detection in radial velocities.
 Journal of Open Source Software, 3(26), 487  
 https://doi.org/10.21105/joss.00487
 
@@ -69,7 +70,6 @@ So, take the following into consideration:
 
 
 **disadvantages**
-- **kima** cannot currently analyse RVs from multiple instruments (though this feature will be arriving soon)
 - **kima** does **not** consider photometric (transit) lightcurves
 - there are probably bugs :bug: lurking around, be careful and [contribute](https://github.com/j-faria/kima/issues) if you catch one!
 
