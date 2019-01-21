@@ -60,3 +60,9 @@ To compile and run, type
 
     make
     ./run 
+
+
+### multi_instrument
+
+This example showcases the recently added capability to analyse RVs from different instruments.  
+See [this page](https://github.com/j-faria/kima/wiki/Multiple-instruments) for more information.
