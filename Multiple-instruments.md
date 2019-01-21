@@ -30,7 +30,7 @@ In this small tutorial, we will analyse the combined RV data.
 
 #### setting things up
 
-If you have a recent version of **kima** (after v2.0, commit CCCCC), there's no setting up required.  
+If you have a recent version of **kima** (after v2.0, commit `e599ffd`), there's no setting up required.  
 The old instructions to checkout the `multi_instrument` branch were moved to the end of this page.
 
 
