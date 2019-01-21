@@ -1,14 +1,13 @@
 
 One of the most requested features to be included in **kima**
 is the possibility to analyse RV data from multiple instruments.
-We have been developing this for some time
-and a working version (albeit still alpha) is now ready.
-
+This is now possible!
 
 **Notes**  
 
-- This feature should still be considered experimental and is only expected  
-  to be stable once **kima** v2.0 is released.
+- This feature is available in the master branch as of **kima** v2.0.  
+  Still, some bugs :bug: may be left to catch.
+  [Let us know](https://github.com/j-faria/kima/wiki/Contribute) if you find one.
 
 - Considering RVs from multiple instruments means adding new offset parameters  
   to the model. As of now, all these parameters share the same prior.
@@ -31,28 +30,9 @@ In this small tutorial, we will analyse the combined RV data.
 
 #### setting things up
 
-First, checkout the `multi_instrument` branch (from the kima directory)
+If you have a recent version of **kima** (after v2.0, commit CCCCC), there's no setting up required.  
+The old instructions to checkout the `multi_instrument` branch were moved to the end of this page.
 
-```
-[cd kima]
-git fetch 
-git checkout multi_instrument
-```
-
-after which `git` should tell you it switched to a new branch.  
-
-To make sure everything is compiled correctly, clean up before recompiling
-
-```sh
-make clean
-make # -j 2 for speed
-```
-
-This should compile the `multi_instrument` example, which we will go through below.
-Please see the 
-[Troubleshooting](https://github.com/j-faria/kima/wiki/Troubleshooting) page
-or open an [issue](https://github.com/j-faria/kima/issues) 
-if something does not go as expected. 
 
 #### the *multi_instrument* example
 
@@ -193,3 +173,36 @@ and *offset3* is between LICK and HJS data (green).
 
 The jitter parameters are simply in the same order as the 
 instruments in the `datafiles` vector: ELODIE, HET, HJS, and Lick.
+
+
+
+
+
+***
+
+#### OLD: setting things up
+
+First, checkout the `multi_instrument` branch (from the kima directory)
+
+```
+[cd kima]
+git fetch 
+git checkout multi_instrument
+```
+
+after which `git` should tell you it switched to a new branch.  
+
+To make sure everything is compiled correctly, clean up before recompiling
+
+```sh
+make clean
+make # -j 2 for speed
+```
+
+This should compile the `multi_instrument` example, which we will go through below.
+Please see the 
+[Troubleshooting](https://github.com/j-faria/kima/wiki/Troubleshooting) page
+or open an [issue](https://github.com/j-faria/kima/issues) 
+if something does not go as expected. 
+
+
