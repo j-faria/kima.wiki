@@ -19,3 +19,7 @@
 * [Transiting planet](https://github.com/j-faria/kima/wiki/Transiting-planet)
 * [Multiple instruments](https://github.com/j-faria/kima/wiki/Multiple-instruments)
 * [Regression network](https://github.com/j-faria/kima/wiki/Regression-network)
+
+***
+
+**API**
