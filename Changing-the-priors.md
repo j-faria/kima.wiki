@@ -1,5 +1,5 @@
 By default, **kima** uses a set of priors for the model parameters
-(see [below]((#default-priors))).
+(see [below](#default-priors)).
 If you don't set new ones in the `kima_setup.cpp` file, 
 the default ones will be used and the model will run.
 
