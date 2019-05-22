@@ -44,6 +44,7 @@ implement the following distributions:
 | `Gaussian`           | mean, stdev          |                                                                                            |
 | `Exponential`        | mean                 |                                                                                            |
 | `Cauchy`             | location, scale      | [wiki](https://en.wikipedia.org/wiki/Cauchy_distribution)                                  |
+| `Fixed`              | value                |                                                                                            |
 
 
 
