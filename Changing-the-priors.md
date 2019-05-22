@@ -1,46 +1,49 @@
-**kima** sets a number of default priors 
-in the `kima/src/default_priors.h` file.  
-To use these priors, all you need to do is 
+By default, **kima** uses a set of priors for the model parameters
+(see [below]((#default-priors))).
+If you don't set new ones in the `kima_setup.cpp` file, 
+the default ones will be used and the model will run.
 
-```c++
-#include "default_priors.h"
-```
-
-in the `kima_setup.cpp` file.  
 But sometimes (most times?) you will want to consider different priors
 for some parameters.
 
-_Note_: we don't recommend editing the `default_priors.h` file directly.
-
-
 To change specific priors, we just need to re-define some variables 
-in the `kima_setup.cpp` file.  
-**The rule is:** priors that don't depend on the data can be set outside of the `RVmodel()` constructor and those that do depend on the data should be set inside the constructor.  
-<!-- The syntax is slightly different in both cases. -->
+inside the `RVmodel` constructor.  
+**The rule is:** priors for the planet orbital parameters
+require the `conditional` object, those for other parameters don't.
 
-For example, we can define
+For example, we can define two new priors
 
 ```c++
-
-// define new prior for the extra white noise parameter, s
-// the default one is ModifiedLogUniform(1, 99)
-ModifiedLogUniform *Jprior = new ModifiedLogUniform(1, 2000);
-
-RVmodel::RVmodel():fix(false),npmax(1)
+RVmodel::RVmodel():fix(true),npmax(1)
 {
-    auto data = Data::get_instance();
-    double ymin = data.get_y_min();
-    double ymax = data.get_y_max();
-    // can now use ymin and ymax in setting prior for vsys
-    Cprior = new Uniform(ymin, ymax);
+    // define new prior for the extra white noise parameter, s
+    Jprior = make_prior<Uniform>(1., 20.); // m/s
+
+    // get the conditional prior object
+    auto conditional = planets.get_conditional_prior();
+    // define new prior for the orbital period(s)
+    conditional->Pprior = make_prior<Gaussian>(15, 0.1); // days
 }
 ```
 
-Note the differences in syntax between the assignments 
-outside and inside the constructor.
-This is a slightly annoying way to set up the priors, 
-but it allows for the model to be completely specified 
-within the `kima_setup.cpp` file. 
+Note the small difference in syntax when defining the two priors.  
+The arguments between `<` `>` in the calls to `make_prior` (called *template*
+arguments) specify the prior distribution and the arguments inside parentheses
+set the parameters of each distribution. **kima** (and DNest4) currently
+implement the following distributions:
+
+| distribution         | arguments            | link                                                                                       |
+|----------------------|----------------------|--------------------------------------------------------------------------------------------|
+| `Uniform`            | lower, upper         |                                                                                            |
+| `LogUniform`         | lower, upper         |  [scipy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.reciprocal.html) |
+| `ModifiedLogUniform` | knee, upper          |                                                                                            |
+| `Rayleigh`           | scale                |                                                                                            |
+| `Triangular`         | lower, center, upper |                                                                                            |
+| `Laplace`            | center, width        | [wiki](https://en.wikipedia.org/wiki/Laplace_distribution)                                 |
+| `Kumaraswamy`        | alpha, beta          | [wiki](https://en.wikipedia.org/wiki/Kumaraswamy_distribution)                             |
+| `Gaussian`           | mean, stdev          |                                                                                            |
+| `Exponential`        | mean                 |                                                                                            |
+| `Cauchy`             | location, scale      | [wiki](https://en.wikipedia.org/wiki/Cauchy_distribution)                                  |
 
 
 
@@ -71,3 +74,66 @@ might print
 and display the histogram of the prior samples
 
 <img src=https://image.ibb.co/bKtfEd/priorJ.png width="400">
+
+
+### Default priors
+
+```c++
+// hyperparameters for orbital period and semi-amplitude hierachical priors
+// only if hyperpriors=true
+log_muP_prior = make_shared<TruncatedCauchy>(log(365), 1., log(365)-21, log(365)+21);
+wP_prior = make_shared<Uniform>(0.1, 3);
+log_muK_prior = make_shared<TruncatedCauchy>(0., 1., 0.-21, 0.+21);
+
+
+// orbital periods and semi-amplitudes
+
+// if hyperpriors=true
+Pprior = make_shared<Laplace>(exp(log_muP), wP);
+Kprior = make_shared<Exponential>(exp(log_muK));
+
+// if hyperpriors=false
+Pprior = make_shared<LogUniform>(1.0, 1e5);
+Kprior = make_shared<ModifiedLogUniform>(1.0, 1e3);
+
+
+// eccentricities
+eprior = make_shared<Uniform>(0, 1);
+
+// orbital phase
+phiprior = make_shared<Uniform>(0, 2*M_PI);
+// 
+wprior = make_shared<Uniform>(0, 2*M_PI);
+
+
+// systemic velocity; m/s
+Cprior = make_prior<Uniform>(data.get_y_min(), data.get_y_max());
+
+// additional white noise; m/s
+Jprior = make_prior<ModifiedLogUniform>(1.0, 100.);
+
+// slope of the linear trend (if trend=true); m/s/day
+slope_prior = make_prior<Uniform>( -data.topslope(), data.topslope() );
+
+// between-instrument offsets; m/s
+offsets_prior = make_prior<Uniform>( -data.get_RV_span(), data.get_RV_span() );
+
+// GP hyperparameters
+log_eta1_prior = make_prior<Uniform>(-5, 5);
+eta2_prior = make_prior<LogUniform>(1, 100);
+eta3_prior = make_prior<Uniform>(10, 40);
+log_eta4_prior = make_prior<Uniform>(-1, 1);
+
+// moving average parameters
+sigmaMA_prior = make_prior<ModifiedLogUniform>(1.0, 10.);
+tauMA_prior = make_prior<LogUniform>(1, 10);
+
+// HARPS fiber offset prior
+fiber_offset_prior = make_prior<Uniform>(0, 50);
+
+// correlation coefficients with activity indicators
+betaprior = make_prior<Gaussian>(0, 1);
+```
+
+In the example `kima/examples/default_priors`, **kima** will sample
+from (some of) these default priors.
