@@ -67,15 +67,10 @@ const bool multi_instrument = true;
 
 which tells **kima** that the RVs come from different instruments.
 
-As mentioned above, this means defining new offset parameters.
-The (shared) prior for these parameters is defined in the `RVmodel` constructor
+As mentioned above, this means defining new offset parameters. The default
+(shared) prior for these parameters is a uniform distribution within the span of
+the observed RVs (see [here](Changing-the-priors.md))
 
-```cpp
-double RVspan = data.get_RV_span();
-offsets_prior = new Uniform(-RVspan, RVspan);
-```
-
-and is uniform around zero and over the span of the observed RVs.
 This is usually a good option which guarantees that the prior contains 
 the full range of possible values for the offsets, whether they are positive or negative.
 But bear in mind that you might have to adjust this prior for your data.
@@ -84,20 +79,20 @@ The next new thing is when reading the data.
 To read the four individual files we can do
 
 ```cpp
-std::vector<char*> datafiles = {"HD106252_ELODIE.txt",
-                                 "HD106252_HET.txt",
-                                 "HD106252_HJS.txt",
-                                 "HD106252_Lick.txt"
-                               };
+datafiles = {"HD106252_ELODIE.txt",
+             "HD106252_HET.txt",
+             "HD106252_HJS.txt",
+             "HD106252_Lick.txt"
+            };
 
-Data::get_instance().load_multi(datafiles, "ms", 2);
+load_multi(datafiles, "ms", 2);
 ```
 
 In case we want to read the file with the joined RVs, we could use instead
 
 ```cpp
-char* datafile = "HD106252_joined.txt";
-Data::get_instance().load_multi(datafile, "ms", 1);
+datafile = "HD106252_joined.txt";
+load_multi(datafile, "ms", 1);
 ```
 
 [**note:** the `load_multi` function is overloaded to deal with 
@@ -146,6 +141,12 @@ Some interesting ones are reproduced here:
 <center>
 <img src=https://raw.githubusercontent.com/wiki/j-faria/kima/img/multi_instrument_figure_7.png width="500">
 </center>
+
+
+- the phased RV curve, based on the maximum likelihood solution
+
+<img src=https://raw.githubusercontent.com/wiki/j-faria/kima/img/multi_instrument_figure_6_phase.png width="500">
+
 
 - and finally the RV curves together with the data from each instrument
 
