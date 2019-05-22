@@ -17,7 +17,7 @@ situated in the Lick Observatory, California
 
 The data is in the `51Peg.rv` file.
 It has 256 observations separated in three columns:
-time (in Modified Julian Days), 
+time (in modified Julian Days), 
 measured radial velocity (in m/s) and its uncertainty (also in m/s).  
 This type of file is the typical input to **kima**
 (see [this page](https://github.com/j-faria/kima/wiki/Input-data) for more help).
@@ -37,38 +37,32 @@ to these radial-velocity (RV) observations.
 To do this with **kima**, we prepare a `kima_setup.cpp` file
 (there's one already in the folder, we'll just go through it).
 
-This C++ file starts with some general includes
+This C++ file starts with a general `include` statement
 
 ```c++
-#include "DNest4.h"
-#include "Data.h"
-#include "RVmodel.h"
-using namespace DNest4;
+#include "kima.h"
 ```
 
-Afterwards, we include **kima**'s default priors,
-some of which we will change later on
-
-```c++
-#include "default_priors.h"
-```
-
-and we define general settings for the model
+Afterwards, we define general settings for the model
 
 ```c++
 const bool obs_after_HARPS_fibers = false;
 const bool GP = false;
+const bool MA = false;
 const bool hyperpriors = false;
 const bool trend = false;
+const bool multi_instrument = false;
 ```
 
 These settings tell **kima** that
-we don't need to fit an RV offset due to the HARPS fibers 
-(see [here](https://www.eso.org/sci/publications/messenger/archive/no.162-dec15/messenger-no162-9-15.pdf)),
-we will use a Keplerian model without considering correlated noise
-(instead of a Gaussian process model),
-and we will not consider hyper-priors for the orbital parameters
-nor a RV linear trend.
+- we don't need to fit an RV offset due to the HARPS fibers 
+  (see [here](https://www.eso.org/sci/publications/messenger/archive/no.162-dec15/messenger-no162-9-15.pdf)),
+- we will use a Keplerian model without considering correlated noise
+  (instead of a Gaussian process model or a moving average model),
+- we will not consider hyper-priors for the orbital parameters
+- nor a RV linear trend
+- since we only have RV data from one instrument (Lick)
+  we also set the flag `multi_instrument = false`.
 
 
 Next comes the `RVmodel` constructor,
@@ -78,34 +72,34 @@ where we set a few more options for the model, and the priors.
 RVmodel::RVmodel():fix(false),npmax(1)
 {
     // systemic velocity; m/s
-    Cprior = new Uniform(-10, 10); 
+    Cprior = make_prior<Uniform>(-10., 10.);
     // additional white noise; m/s
-    Jprior = new ModifiedLogUniform(1, 1000);
-    // orbital period; days
-    Pprior = new LogUniform(0.2, 2000); // days
-    // semi-amplitude; m/s
-    Kprior = new ModifiedLogUniform(1, 1000);
-    // eccentricity
-    eprior = new Uniform(0., 1.);
-    // orbital angles, w and phi; radians
-    wprior = new Uniform(0.0, 2*M_PI);
-    phiprior = new Uniform(0.0, 2*M_PI);
+    Jprior = make_prior<ModifiedLogUniform>(1.0, 1000.);
 
-    save_setup();
+    auto conditional = planets.get_conditional_prior();
+    // orbital period; days
+    conditional->Pprior = make_prior<LogUniform>(0.2, 2000.); // days
+    // semi-amplitude; m/s
+    conditional->Kprior = make_prior<ModifiedLogUniform>(1., 1000.);
+    // eccentricity
+    conditional->eprior = make_prior<Uniform>(0., 1.);
+    // orbital angles, w and phi; radians
+    conditional->phiprior = make_prior<Uniform>(0., 2*PI);
+    conditional->wprior = make_prior<Uniform>(0., 2*PI);
 }
 ```
 
-The first line sets the maximum number of planets in the model to 1,
-and tells **kima** not to fix it during the analysis
-(by setting `fix` to `false`).
-That is, the number of planets is a *free* parameter,
-having a uniform prior between 0 and 1, in this case.
+The first line sets the maximum number of planets in the model to 1, and tells
+**kima** not to fix it during the analysis (by setting `fix` to `false`). That
+is, the number of planets is a *free* parameter, having a uniform prior between
+0 and `npmax` (1 in this case).
 
-We then define priors for all the parameters.
-In this example we chose very wide priors for demonstration purposes.  
-If we don't redefine a parameter's prior in the `RVModel()` function,
-it will be assigned a default one.
-Those defaults are in the `default_priors.h` file (inside `kima/src`).
+We then define priors for all the other parameters. In this example we chose
+very wide priors for demonstration purposes.  
+More details about how to setup priors can be found [in this
+page](Changing-the-priors.md). If we don't redefine a parameter's prior in the
+`RVModel()` function, it will be assigned a default one. Those defaults are
+described [in that page](Changing-the-priors.md) as well.
 
 
 We're almost ready.
@@ -115,13 +109,14 @@ which is done inside a `main` function
 ```c++
 int main(int argc, char** argv)
 {
-    // set the RV data file
-    char* datafile = "51Peg.rv";
+    // define the filename with the RV data
+    datafile = "51Peg.rv";
 
+    // and load it
     // the second argument is the units of the RVs
     // the third (optional) argument, tells kima 
     // not to skip any line in the header of the file
-    Data::get_instance().load(datafile, "ms", 0);
+    load(datafile, "ms", 0);
     
     // set the sampler and run it!
     Sampler<RVmodel> sampler = setup<RVmodel>(argc, argv);
