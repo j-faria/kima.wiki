@@ -158,10 +158,10 @@ kima-showresults -h
 
 to see all the available options.
 
-Calling the script with all the options
+Calling the script with `all`
 
 ```
-kima-showresults rv planets orbital gp extra
+kima-showresults all
 ```
 
 will display a number of plots with results from the run.  
@@ -169,7 +169,7 @@ will display a number of plots with results from the run.
 while **kima** is still running!
 
 
-There will be 6 figures:
+A number of figures will show up:
 
 - the posterior distribution for the extra white noise,  
   which should peak around 3 m/s
@@ -177,6 +177,7 @@ There will be 6 figures:
   which should peak around -1.8 m/s
 - a plot of posterior samples on top of the RV data,  
   you will need to zoom in to see the Keplerian orbit
+- the phased RV curve 
 - the posteriors for semi-amplitude, eccentricity, and orbital period
 - the posterior for the orbital period,  
   which should show a very strong peak around 4.22 days
