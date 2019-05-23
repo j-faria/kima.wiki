@@ -20,7 +20,26 @@ If you delete or change one of these files,
 it is impossible to recover the results.
 
 
-Going into some details:
+Below we will go into details of each file, but the simplest way to analyse the results
+is by using the `pykima` package. It's unlikely that you will ever need to read these output text files
+(unless you're not working in Python).
+
+You can also store the output of a run in a .zip file with the `kima-showresults` command:
+
+```sh
+kima-showresults zip
+# type in the filename
+```
+
+and load it later with `pykima`:
+
+```python
+import pykima as pk
+res = pk.load('filename.zip')
+```
+
+
+Let's go in detail over each of the output files.
 
 * _levels.txt_  
  contains information about the Diffusive Nested Sampling
