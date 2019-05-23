@@ -1,3 +1,5 @@
+## EXPERIMENTAL
+
 We are sometimes faced with the situation where
 one planet is detected by its photometric transit
 and we are interested in doing RV follow-up to 
