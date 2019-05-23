@@ -26,6 +26,11 @@ To compile and run, type
     make
     ./run 
 
+You can play around with this example by setting the number of planets to 2
+and reading the file `BL2009_dataset2.kms.rv` instead.
+Note that, with the priors defined by default, an alias period might show up in the posterior
+and the model will take a bit longer to converge.
+
 
 ### CoRoT7
 
@@ -66,3 +71,38 @@ To compile and run, type
 
 This example showcases the recently added capability to analyse RVs from different instruments.  
 See [this page](https://github.com/j-faria/kima/wiki/Multiple-instruments) for more information.
+
+
+### activity_correlations
+
+In this example, the model takes into account linear correlations with activity indicators.
+The first dataset (in the file `dummy2.txt`) is simulated to illustrate the point. 
+We generated a _fake_ activity indicator `b` given by a sinusoidal signal as a function of time. 
+Then, the _fake_ RVs were set to `0.8 * b`. The data file contains four columns:
+
+    t   rv   error   b
+    ... ...  ....    ...
+
+Loading the data with
+
+```c++
+datafile = "dummy2.txt";
+load(datafile, "ms", 0);
+```
+
+will **not** read the fourth column and fit the "RVs" as usual. A very significant planet signal will show up.
+
+But loading the data with
+
+```c++
+datafile = "dummy2.txt";
+indicators = {"b"};
+load(datafile, "ms", 0, indicators);
+```
+
+will read the `b` column and set up the model such that a linear correlation RV vs b is included.  
+The coefficient (slope) of that linear correlation will be estimated together with the other parameters.
+Running **kima** with these options will reveal no significant planet signals, because the RVs are pure white noise when the linear correlation with `b` is subtracted. At the end, the coefficient will be estimated to be around 0.8, the value we had injected.
+
+There is a slightly more complicated **finish**
+
