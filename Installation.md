@@ -2,7 +2,7 @@
 
 You will need to install a fairly recent version of the gcc compiler 
 (at least GCC 4.8.1, see [here](https://gcc.gnu.org/projects/cxx-status.html#cxx11)).
-You can check the gcc version by typing `gcc --version`.
+You can check the gcc version by typing `gcc --version` in the terminal.
 
 To analyse the results, **kima** comes with a helper Python package, `pykima`.  
 This package depends on some (fairly standard) Python packages:
