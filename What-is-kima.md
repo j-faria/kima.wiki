@@ -6,8 +6,6 @@ Kima is the name of a (really good!)
 And now, **kima** is also a package for the analysis of radial velocity (RV) data.
 ***
 
-<div style="text-align: right">
-
 **kima** fits Keplerian curves to a set of RV measurements,
 using the Diffusive Nested Sampling algorithm ([Brewer et al. 2011](http://rdcu.be/ydnu))
 to sample the posterior distribution for the model parameters.
@@ -18,7 +16,6 @@ For this latter task, Np is a free parameter in the fit and is inferred using th
 [Brewer (2014)](https://arxiv.org/abs/1411.3921) and 
 [Brewer & Donovan (2015)](https://doi.org/10.1093/mnras/stv199).
 
-</div>
 
 Cool, I want to [try it](https://github.com/j-faria/kima/wiki/Installation)!
 
