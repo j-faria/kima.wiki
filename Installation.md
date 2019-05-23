@@ -9,7 +9,7 @@ This package depends on some (fairly standard) Python packages:
 - `numpy`, `scipy`, and `matplotlib`
 - [`corner`](http://corner.readthedocs.io)
 - [`loguniform`](https://github.com/j-faria/LogUniform)
-
+- [`kumaraswamy`](https://github.com/j-faria/kumaraswamy)
 
 
 ### download
