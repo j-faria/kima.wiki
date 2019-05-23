@@ -17,7 +17,8 @@ To get the latest version of the code run
 
     git clone --recursive https://github.com/j-faria/kima.git
 
-which will also download the required submodules `DNest4` and `Eigen`.
+which will also download the required submodules `DNest4` and `Eigen`.  
+Don't forget the `--recursive` or the installation will fail.
 
 ### install
   
@@ -32,7 +33,6 @@ This will compile the C++ code together with the examples and install the `pykim
 
 _Note:_ you may choose to analyse the results without `pykima`. 
 The inputs and outputs of **kima** itself are text files.
-
 
 If everything went as planned, move on to the 
 [getting started](https://github.com/j-faria/kima/wiki/Getting-started) guide.   
