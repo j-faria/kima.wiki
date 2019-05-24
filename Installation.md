@@ -17,7 +17,7 @@ To get the latest version of the code run
 
     git clone --recursive https://github.com/j-faria/kima.git
 
-which will also download the required submodules `DNest4` and `Eigen`.  
+which will also download the required `DNest4` submodule.  
 Don't forget the `--recursive` or the installation will fail.
 
 ### install
