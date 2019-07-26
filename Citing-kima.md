@@ -1,5 +1,3 @@
-### Citing kima
-
 If you use **kima** for your work or research, we kindly ask that you include
 the following citation
 
