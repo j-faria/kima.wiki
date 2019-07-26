@@ -23,7 +23,7 @@
 
 ***
 
-* [Citation](https://github.com/j-faria/kima/wiki/Citation)
+* [Citing kima](https://github.com/j-faria/kima/wiki/Citing-kima)
 
 ***
 
