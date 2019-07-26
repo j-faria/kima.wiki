@@ -23,4 +23,8 @@
 
 ***
 
+* [Citation](https://github.com/j-faria/kima/wiki/Citation)
+
+***
+
 **API**
