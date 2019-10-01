@@ -19,7 +19,9 @@
 * [Migrating to kima v3](https://github.com/j-faria/kima/wiki/migrating-to-kima-v3)
 * [Transiting planet](https://github.com/j-faria/kima/wiki/Transiting-planet)
 * [Multiple instruments](https://github.com/j-faria/kima/wiki/Multiple-instruments)
+* [New prior distributions](https://github.com/j-faria/kima/wiki/Creating-new-prior-distributions)
 * [Regression network](https://github.com/j-faria/kima/wiki/Regression-network)
+
 
 ***
 
