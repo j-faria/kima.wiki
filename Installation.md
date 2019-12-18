@@ -23,7 +23,8 @@ Don't forget the `--recursive` or the installation will fail.
 
 ### install
   
-Change to the _kima_ directory just created and type
+Change to the _kima_ directory just created and type  
+(feel free to add -j 2*NCPU to the make command in order to speed things up)
 
     make
     python setup.py install
