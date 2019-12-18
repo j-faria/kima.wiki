@@ -129,12 +129,11 @@ int main(int argc, char** argv)
 And that's it, we can now compile and run the model
 
 ```
-make
-./run
+kima-run
 ```
 
 
-**kima** will start (using 4 threads, by default)
+**kima** will start (using 4 threads, by default) 
 and print some information to the terminal.
 The full example, with the default options,
 **will take around 5 min to finish**.
