@@ -2,6 +2,7 @@
 * [What is kima](https://github.com/j-faria/kima/wiki/What-is-kima)
 * [Installation](https://github.com/j-faria/kima/wiki/Installation)
 * [Getting started](https://github.com/j-faria/kima/wiki/Getting-started)
+* [Running jobs](https://github.com/j-faria/kima/wiki/Running-jobs)
 * [Examples](https://github.com/j-faria/kima/wiki/Examples)
 * [Analysis of results](https://github.com/j-faria/kima/wiki/Analysis-of-results)
 * [Changing the priors](https://github.com/j-faria/kima/wiki/Changing-the-priors)
