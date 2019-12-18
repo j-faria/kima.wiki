@@ -44,7 +44,7 @@ which can be provided to `kima-run`:
   use the `-q` option
 
 - you can set a timeout, in seconds, after which the job 
-  will stop gracefully by using 
+  will stop gracefully by using  
   `--timeout SEC`
 
 - use `-c` to just compile and don't run
