@@ -64,6 +64,7 @@ So, take the following into consideration:
   - it's less prone to "getting stuck" in local likelihood maxima
   - the sampling is still efficient in multimodal posteriors
   - the evidence is obtained from a single run
+  - *no need for initial guesses* for the parameters (!)
 - **kima** can easily use a correlated noise model (based on Gaussian processes) for stellar-induced signals
 - **kima** is written in efficient and multi-threaded C++
 
