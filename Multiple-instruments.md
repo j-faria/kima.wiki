@@ -179,31 +179,3 @@ instruments in the `datafiles` vector: ELODIE, HET, HJS, and Lick.
 
 
 
-***
-
-#### OLD: setting things up
-
-First, checkout the `multi_instrument` branch (from the kima directory)
-
-```
-[cd kima]
-git fetch 
-git checkout multi_instrument
-```
-
-after which `git` should tell you it switched to a new branch.  
-
-To make sure everything is compiled correctly, clean up before recompiling
-
-```sh
-make clean
-make # -j 2 for speed
-```
-
-This should compile the `multi_instrument` example, which we will go through below.
-Please see the 
-[Troubleshooting](https://github.com/j-faria/kima/wiki/Troubleshooting) page
-or open an [issue](https://github.com/j-faria/kima/issues) 
-if something does not go as expected. 
-
-
