@@ -35,7 +35,7 @@ implement the following distributions:
 | distribution         | arguments            | link                                                                                       |
 |----------------------|----------------------|--------------------------------------------------------------------------------------------|
 | `Uniform`            | lower, upper         |                                                                                            |
-| `LogUniform`         | lower, upper         |  [scipy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.reciprocal.html) |
+| `LogUniform`         | lower, upper         |  [scipy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.loguniform.html) |
 | `ModifiedLogUniform` | knee, upper          |                                                                                            |
 | `Rayleigh`           | scale                |                                                                                            |
 | `Triangular`         | lower, center, upper |                                                                                            |
