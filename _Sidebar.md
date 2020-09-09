@@ -17,7 +17,7 @@
 
 **Additional material**
 
-* [Are the defaults ok?](https://github.com/j-faria/kima/wiki/Are-the-defaults-ok?)
+* [Are the defaults ok?](https://github.com/j-faria/kima/wiki/Are-the-defaults-ok%3F)
 * [Migrating to kima v3](https://github.com/j-faria/kima/wiki/migrating-to-kima-v3)
 * [Transiting planet](https://github.com/j-faria/kima/wiki/Transiting-planet)
 * [Multiple instruments](https://github.com/j-faria/kima/wiki/Multiple-instruments)
