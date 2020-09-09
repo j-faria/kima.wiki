@@ -95,11 +95,12 @@ is, the number of planets is a *free* parameter, having a uniform prior between
 0 and `npmax` (1 in this case).
 
 We then define priors for all the other parameters. In this example we chose
-very wide priors for demonstration purposes. 
-More details about how to setup priors can be found [in this
-page](Changing-the-priors.md). If we don't redefine a parameter's prior in the
-`RVModel()` function, it will be assigned a default one. Those defaults are
-described [in that page](Changing-the-priors.md) as well.
+very wide priors for demonstration purposes. More details about how to setup
+priors can be found [in this
+page](https://github.com/j-faria/kima/wiki/Changing-the-priors). If we don't
+redefine a parameter's prior in the `RVModel()` function, it will be assigned a
+default one. Those defaults are described [in that
+page](https://github.com/j-faria/kima/wiki/Changing-the-priors) as well.
 
 
 We're almost ready.
