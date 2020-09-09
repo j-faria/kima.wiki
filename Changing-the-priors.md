@@ -27,6 +27,13 @@ RVmodel::RVmodel():fix(true),npmax(1)
 ```
 
 Note the small difference in syntax when defining the two priors.  
+
+> **Important:**  
+> The priors for the orbital parameters are *the same* for all planets. 
+> This is intentional!  
+> If you're looking for a workaround, 
+> see [this page](https://github.com/j-faria/kima/wiki/Transiting-planet).
+
 The arguments between `<` `>` in the calls to `make_prior` (called *template*
 arguments) specify the prior distribution and the arguments inside parentheses
 set the parameters of each distribution. **kima** (and DNest4) currently
