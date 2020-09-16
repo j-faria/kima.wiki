@@ -102,7 +102,8 @@ very wide priors for demonstration purposes. More details about how to setup the
 priors can be found [in this
 page](https://github.com/j-faria/kima/wiki/Changing-the-priors). If we don't
 redefine a parameter's prior in the `RVModel()` function, it will be assigned a
-default one. Those defaults are described [here](https://github.com/j-faria/kima/wiki/Changing-the-priors#default-priors).
+default one. Those defaults are described
+[here](https://github.com/j-faria/kima/wiki/Changing-the-priors#default-priors).
 
 
 We're almost ready.
