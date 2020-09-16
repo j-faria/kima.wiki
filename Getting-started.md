@@ -46,23 +46,26 @@ This C++ file starts with a general `include` statement
 Afterwards, we define general settings for the model
 
 ```c++
-const bool obs_after_HARPS_fibers = false;
 const bool GP = false;
 const bool MA = false;
 const bool hyperpriors = false;
 const bool trend = false;
+const int degree = 0;
 const bool multi_instrument = false;
+const bool known_object = false;
+const int n_known_object = 0;
+const bool studentt = false;
 ```
 
 These settings tell **kima** that
-- we don't need to fit an RV offset due to the HARPS fibers 
-  (see [here](https://www.eso.org/sci/publications/messenger/archive/no.162-dec15/messenger-no162-9-15.pdf)),
 - we will use a Keplerian model without considering correlated noise
   (instead of a Gaussian process model or a moving average model),
 - we will not consider hyper-priors for the orbital parameters
-- nor a RV linear trend
+- no RV linear trend
 - since we only have RV data from one instrument (Lick)
-  we also set the flag `multi_instrument = false`.
+  we also set the flag `multi_instrument = false`
+- the `known_object` mode is set to false
+- and the likelihood is a Gaussian (instead of a Student-t distribution)
 
 
 Next comes the `RVmodel` constructor,
@@ -95,12 +98,11 @@ is, the number of planets is a *free* parameter, having a uniform prior between
 0 and `npmax` (1 in this case).
 
 We then define priors for all the other parameters. In this example we chose
-very wide priors for demonstration purposes. More details about how to setup
+very wide priors for demonstration purposes. More details about how to setup the
 priors can be found [in this
 page](https://github.com/j-faria/kima/wiki/Changing-the-priors). If we don't
 redefine a parameter's prior in the `RVModel()` function, it will be assigned a
-default one. Those defaults are described [in that
-page](https://github.com/j-faria/kima/wiki/Changing-the-priors) as well.
+default one. Those defaults are described [here](https://github.com/j-faria/kima/wiki/Changing-the-priors#default-priors).
 
 
 We're almost ready.
