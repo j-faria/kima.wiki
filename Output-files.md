@@ -66,7 +66,6 @@ Let's go in detail over each of the output files.
  In order, they are
     - extra white noise ("jitter")
     - slope [if `trend=true`]
-    - HARPS fiber offset [if `obs_after_HARPS_fibers=true`]
     - (4) GP hyperparameters [if `GP=true`]
     - number of parameters in Keplerian (always 5)
     - maximum number of planets in the model

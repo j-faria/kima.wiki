@@ -15,8 +15,7 @@ In the `/BL2009` example we analyse the simulated datasets created by
 The folder contains two datasets with 1 and 2 simulated planets, which were used to test the [ExoFit](http://zuserver2.star.ucl.ac.uk/~lahav/exofit.html) package.
 
 The `kima_setup.cpp` file sets the main options for the model: 
-we use a standard sum-of-Keplerians model (no GP) without an offset due to the 
-[HARPS change of optical fibers](https://www.eso.org/sci/publications/messenger/archive/no.162-dec15/messenger-no162-9-15.pdf), and no linear trend.
+we use a standard sum-of-Keplerians model (no GP) and no linear trend.
 The number of planets in the model is fixed to 1.
 Inside the `RVmodel()` constructor, we define the priors for the model parameters, 
 the same as those used by [Balan & Lahav (2009)](https://doi.org/10.1111/j.1365-2966.2008.14385.x).
@@ -39,7 +38,7 @@ This example reproduces the analysis done by [Faria et al. (2016)](https://doi.o
 where we successfully recovered both the orbits of CoRoT-7b and CoRot-7c,
 and the activity-induced signal.
 
-In the `kima_setup.ccp` file, we set a GP model with hyperpriors, no linear trend, and no offset because of the HARPS fibers. 
+In the `kima_setup.ccp` file, we set a GP model with hyperpriors and no linear trend. 
 The number of planets is free, with a uniform prior between 0 and 5.
 
 _Note:_ in Faria et al. (2016) we considered a uniform prior for Np between 0 and 10.

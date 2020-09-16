@@ -136,9 +136,6 @@ log_eta4_prior = make_prior<Uniform>(-1, 1);
 sigmaMA_prior = make_prior<ModifiedLogUniform>(1.0, 10.);
 tauMA_prior = make_prior<LogUniform>(1, 10);
 
-// HARPS fiber offset prior
-fiber_offset_prior = make_prior<Uniform>(0, 50);
-
 // correlation coefficients with activity indicators
 betaprior = make_prior<Gaussian>(0, 1);
 ```
