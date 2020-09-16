@@ -87,13 +87,6 @@ and display the histogram of the prior samples
 ### Default priors
 
 ```c++
-// hyperparameters for orbital period and semi-amplitude hierachical priors
-// only if hyperpriors=true
-log_muP_prior = make_shared<TruncatedCauchy>(log(365), 1., log(365)-21, log(365)+21);
-wP_prior = make_shared<Uniform>(0.1, 3);
-log_muK_prior = make_shared<TruncatedCauchy>(0., 1., 0.-21, 0.+21);
-
-
 // orbital periods and semi-amplitudes
 
 // if hyperpriors=true
@@ -107,21 +100,28 @@ Kprior = make_shared<ModifiedLogUniform>(1.0, 1e3);
 
 // eccentricities
 eprior = make_shared<Uniform>(0, 1);
+    // another good option is
+    // eprior = make_shared<Kumaraswamy>(0.867, 3.03);
 
 // orbital phase
 phiprior = make_shared<Uniform>(0, 2*M_PI);
-// 
+// argument of periastron
 wprior = make_shared<Uniform>(0, 2*M_PI);
 
 
 // systemic velocity; m/s
-Cprior = make_prior<Uniform>(data.get_y_min(), data.get_y_max());
+Cprior = make_prior<Uniform>( data.get_RV_min(), data.get_RV_max() );
+                          // so between the minimum and maximum RV
 
 // additional white noise; m/s
-Jprior = make_prior<ModifiedLogUniform>(1.0, 100.);
+Jprior = make_prior<ModifiedLogUniform>(
+            min(1.0, 0.1*data.get_max_RV_span()), data.get_max_RV_span() );
 
-// slope of the linear trend (if trend=true); m/s/day
-slope_prior = make_prior<Uniform>( -data.topslope(), data.topslope() );
+// coefficients of the trend (if trend=true);
+// units are m/s/day, m/s/day², m/s/day³
+slope_prior = make_prior<Gaussian>( 0.0, pow(10, data.get_trend_magnitude(1)) );
+quadr_prior = make_prior<Gaussian>( 0.0, pow(10, data.get_trend_magnitude(2)) );
+cubic_prior = make_prior<Gaussian>( 0.0, pow(10, data.get_trend_magnitude(3)) );
 
 // between-instrument offsets; m/s
 offsets_prior = make_prior<Uniform>( -data.get_RV_span(), data.get_RV_span() );
@@ -132,9 +132,18 @@ eta2_prior = make_prior<LogUniform>(1, 100);
 eta3_prior = make_prior<Uniform>(10, 40);
 log_eta4_prior = make_prior<Uniform>(-1, 1);
 
+// degrees of freedom for Student-t likelihood
+nu_prior = make_prior<LogUniform>(2, 1000);
+
 // moving average parameters
-sigmaMA_prior = make_prior<ModifiedLogUniform>(1.0, 10.);
-tauMA_prior = make_prior<LogUniform>(1, 10);
+sigmaMA_prior = make_prior<Uniform>(-1, 1);
+tauMA_prior = make_prior<LogUniform>(1, 100);
+
+// hyperparameters for orbital period and semi-amplitude hierachical priors
+// only if hyperpriors=true
+log_muP_prior = make_shared<TruncatedCauchy>(log(365), 1.0, log(365)-21, log(365)+21);
+wP_prior = make_shared<Uniform>(0.1, 3.0);
+log_muK_prior = make_shared<TruncatedCauchy>(0.0, 1.0, -21.0, 21.0);
 
 // correlation coefficients with activity indicators
 betaprior = make_prior<Gaussian>(0, 1);
