@@ -1,6 +1,7 @@
 **kima** comes with a few examples ready to run, showing some of the common use
-cases. [Here](https://github.com/j-faria/kima/tree/master/examples) is the full
-list and below are some highlights.
+cases.  
+[Here](https://github.com/j-faria/kima/tree/master/examples) is the full list
+and below are some highlights.
 
 
 ### 51 Peg
