@@ -13,20 +13,11 @@ This page assumes that you are using the `pykima` package.
 With this package comes a handy script called `kima-run`
 which can be used to compile and run **kima** jobs.
 
-This replaces the old (up to version 3) and boring combo
+This replaces the old (up to version 3) and boring combo `make; ./run`.
 
-```
-make
-./run
-```
-
-
-The `kima-run` script can be used as is,
-and it will try to compile and run **kima** 
-in the current directory, and using 4 threads by default.
-
-There are also some extra options
-which can be provided to `kima-run`:
+The script can be used as is, and it will try to compile and run **kima** in the
+current directory, and using 4 threads by default. Some extra options can be
+provided to `kima-run`:
 
 - to run the job in a different directory `DIR` use
     ```
@@ -53,3 +44,4 @@ which can be provided to `kima-run`:
   which can guarantee reproducible results
 
 
+To get this information type `kima-run -h`.
